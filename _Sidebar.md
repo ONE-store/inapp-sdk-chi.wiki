@@ -1,7 +1,6 @@
 * [Home](./Home)
 * Develop in-app
   * [IAP Download](./IAP-Download)
-  * [IAP Setting App](./IAP-Setting)
   * [IAP Developer Guide](./IAP-Developer-Guide)
   * [IAP Game Unity Developer Guide}](./IAP-Game-Unity-Developer-Guide)
   * [IAP Game Unreal Developer Guide](./IAP-Game-Unreal-Developer-Guide)
