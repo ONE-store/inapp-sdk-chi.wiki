@@ -1,6 +1,6 @@
 * [Home](./Home)
 * Develop in-app
-  * [IAP Download](./IAP-Download)
+  * [IAP开发_下载](./IAP-Download)
   * [IAP Developer Guide](./IAP-Developer-Guide)
   * [IAP Game Unity Developer Guide}](./IAP-Game-Unity-Developer-Guide)
   * [IAP Game Unreal Developer Guide](./IAP-Game-Unreal-Developer-Guide)
