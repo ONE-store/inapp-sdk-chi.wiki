@@ -126,36 +126,34 @@ ONE商店为了让用户确认应用服务器使用权限，随时查询IAP服�
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_server_model.png  "Server Model.png")
 
-**Flow**
- 1. An App calls the IAP API to request a payment.
- 1. IAP Plug-in sends a payment request to IAP server, and the IAP server processes the request and delivers the payment result.
- 1. The IAP Plug-in passes the payment result to the App.
- 1. The App sends a request to the App server to confirm permission to use the purchased In-App
- 1. The App server confirms the permission. 
- 1. The use of the In-App item is approved according to the confirmation made by the App server.
-<br>**[caution]**
-  > Flow of 5.1 is strongly recommended where the App server approves the use of the In-App product after sending a request to the IAP server to re-confirm the purchase. 
+**流程**
+ 1. 应用呼叫IAP的API后，请求支付。
+ 1. IAP Plug-in向IAP服务器请求支付，IAP服务器处理支付请求后，将支付结果传送。
+ 1. IAP Plug-in将支付结果传至应用。
+ 1. 应用向应用服务器请求确认所购买的应用内商品授权。
+ 1. 应用服务器确认使用权限。
+ 1. 根据应用服务器的权限确认结果决定应用内商品是否可以使用>[强力建议流程(Flow)] > 5-1 应用服务器将会向 IAP服务器请求再次确认购买信息，此后允许应用内商品的使用
 
 <br>
 
-# Implement In-App Purchase (with IAP SDK)
+# 实现应用内支付（适用IAP SDK）
 
-The IAP SDK is a development tool to support ONE store payment feature for an App.  
-Library is provided in two types as seen below (currently, providing ‘. aar’ is under consideration).
+IAP SDK是在应用中为支持ONE商店支付功能的开发工具。
+library有以下两种方式。（到目前为止，公司考虑提供aar形式）
 
 
 > * Android Library (.aar)
 > * Java Library (.jar)
 
-The IAP SDK is provided in .jar for Android and structured as follows:
+以安卓用Java Library形式提供，结构如下。
 
 ```
-iap_plugin folder
+iap_plugin 文件夹
     L iap_plugin_[version].aar
     L iap_plugin_[version].jar
 ```
 
-> For more detail, refer to  [Reference](./IAP-SDK-Reference) and [Sample Code](./IAP-Reference-Result-Code)
+> 详情参见引用和示例代码。[引用](./IAP-SDK-Reference) and [示例代码](./IAP-Reference-Result-Code)
 
 <br>
 
