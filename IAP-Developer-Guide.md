@@ -18,9 +18,6 @@ ONE商店为开发者提供library、源代码、测试用APK。
  * [unity_sample](https://github.com/ONE-store/inapp-sdk-eng/tree/unity_sample) : 适用unity_adaptor而体现的Unity应用工程
 
 
-*GitHub is the name of the program (website) that provides the guide. 
-
-
 IAP library如果需要变更服务政策、新增功能或修补错误，可以进行非定期性更新。IAP库有更新，会在ONE商店开发者平台的公告栏提示相关信息，并向ONE商店开发者平台的开发者发送电子邮件进行公告。
 开发者要开发APP，必须使用在ONE商店开发者平台的最新Library进行开发。否则无法操作应用内购买，并开发的应用无法注册于ONE商店开发者平台。
 
