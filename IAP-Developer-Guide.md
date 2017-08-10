@@ -48,9 +48,9 @@ ONE商店支付系统不同于谷歌IAB，必须提早区分应用内商品类�
  应用内商品目录（CSV）可先在GoolePlay开发者凭条、NAVER应用商店开发者平台等下载，简单地编辑后统一注册。
  
  1. 在他公司开发者平台中下载应用内商品目录
- 1. 下载ONE商店开发者平台的上传格式或者点击链接  [图中①](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(Refer to ① in the picture)**
+ 1. 2.	下载ONE商店开发者平台的上传格式或者点击链接 [link.](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(图中①)**
  1. 将他公司CSV文档复制后贴在格式中
- 1. 将文档（Xls）上传于ONE商店开发者平台 (图中②) **(Refer to ② in the picture)**
+ 1. 将文档（Xls）上传于ONE商店开发者平台  **(图中②)**
  1. 确认所注册的应用内商品AID和商品ID
  
 
@@ -59,74 +59,70 @@ ONE商店支付系统不同于谷歌IAB，必须提早区分应用内商品类�
 
 
 
-#### How to Register In-App Products Individually
+#### 应用内商品各别注册
 
-Log in to ONE store developer center, go to [Apps] menu, and register an In-App by clicking [Register App].
+先登陆于ONE商店开发者平台，进入菜单中的【Apps（应用）】，点击商品注册后，上传商品。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_app.png "Registering Application.png")
 
 - - - 
 
-Register an In-App product at **[In-App]**
-> Before registering an In-App product, you are required to register payment and financial information, including bank account information
+【应用内商品信息】中注册相关商品。 **[应用内商品信息]**
+> 在注册应用内商品之前，提早注册结算信息。
 > 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_product.png "Registering In-app product.png")
 - - - 
 
-Click [Register In-App] to enter In-App information.
+点击商品注册后，填写应用中要销售的商品信息。
 
-* Enter In-App product title in [In-App Title] and select the type of the In-App.
-* The In-App path is used later for review by ONE store developer center. Type in the path where the corresponding product is located.
-* Enter the product price including VAT in [Basic Price] of In-App.
-* When all inputs are complete, click [Save] button.
+* 先在应用内商品标题中填写欲销售的商品标题，并选定相应商品的种类。
+* 应用内商品路径是以后在统一开发者平台验证时所必要的信息，填写相应商品路径即可。
+* 在应用内商品价格中填写包含增值税的商品价格。
+* 填写所有信息后，点击储存按钮。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_information.png "Detailed information for In-app product.png")
 
 - - - 
-Check the registered In-App item, "AID" and "product ID".
+确认应用ID（AID）和应用内商品ID（product_id）。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_product_id.png "How to find the AID and PID.png")
 
 
-## Download ONE store & service App 
+## 下载ONE商店及服务模型
 
-ONE store IAP vesion 4 works normally when the latest versions of ONE store App and ONE store service are installed on the user’s mobile device.
+只要将ONE商店客户端和服务模块安装于用户终端中，就可正常开启ONE商店的IAP第4版本。
 
-Once ONE store app is executed, ONE store service is automatically downloaded.
-
-If the ONE store app is not installed on the Android device for development, you can download the app at: http://m.onestore.co.kr/mobilepoc/main/main.omp
+执行ONE商店客户端，自动下载服务模块。
 
 <br>
 
-# In-App Purchase Model
+# 设计应用内支付模型
 
-You need to consider model before using IAP SDK. Here, the model means a whole flow taking into account the items below: 
+在适用IAP SDK之前，有必要设计相应模型。模型（Model）指的是包含以下内容的整体流程。
 
- - Purchase (payment) through the IAP SDK
- - Authentication for purchase (payment) 
- - How to get permissions within an App 
+ - 通过IAP SDK购买（支付）
+ - 进行购买（支付）时所需的认证
+ - 应用内授权的方式
 
-## Built-in Model
+## 内建模型
 
-The built-in model is used to immediately deliver an In-App product through an App alone installed on the Smartphone without connecting to the App server.
+在未链接应用服务器的前提下，如果想通过智能手机中安装的应用提供应用内商品时可使用该方式。
 
-This model unlocks the In-App embedded in and purchased through the App once the payment is completed.
+应用程序内建应用内商品，支付完毕后，应用内购买的应用内商品将会被解除锁定。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_builtin_model.png "Built-in Model.png")
 
-**Flow**
-1. An App calls the IAP API to request a payment
-1. IAP Plug-in sends a payment request to IAP server, and the IAP server processes the request and delivers the payment result.
-1. The IAP Plug-in passes the payment result to the App.
-1. The purchased In-App product is approved to be used
-<br>**[caution]**
- > Flows of 3-1 and 3-2 are strongly recommended where the App approves the In-App to be used after receiving the payment result and verifying **TxID (Transaction Identifier) e-Receipt**.
+**流程**
+1. 应用呼叫IAP API后，请求支付。
+1. IAP Plug-in向IAP服务器请求支付，IAP服务器处理支付后，递交支付结果。
+1. IAP Plug-in将支付结果递交至应用。
+1. 允许已购买的应用内商品的使用 >【强力建议流程】3-1和3-2应用是在收取支付结果后，验证TxID电子发票，此后允许使用商品。
 
-## Server Model
+## 服务器模型
 
-The server model allows an App to connect to the App server after the payment for an In-App purchase is completed. The model is used either to request and receive permission for the use of the In-App product or to download the corresponding product. 
+应用内商品支付完毕后，以应用（APP）连接至开发者应用服务器（App Server），请求应用内商品的使用权限，必要时可下载相应商品。
 
-ONE store provides **TID Purchase History API** and **TxID e-Receipt Verification API** for you to identify the permission in the App server in real-time by checking the purchase history in the IAP server in real-time. 
+ONE商店为了让用户确认应用服务器使用权限，随时查询IAP服务器中历史购买内容，将提供TID购买记录查询API及 TxID电子发票验证API。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_server_model.png  "Server Model.png")
 
