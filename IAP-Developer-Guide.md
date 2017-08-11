@@ -350,52 +350,50 @@ public interface RequestCallback {
 
 <br>
 
-### IapPlugin.AbsRequestCallback Abstract Class
+### IapPlugin.AbsRequestCallback抽象类
 
-This abstract class implements IapPlugin.RequestCallback interface and receives request results.
-If the interface is directly implemented, JSON results can be acquired in the full string text, and parsing must be implemented separately. 
+该抽象类不仅实现 IapPlugin.RequestCallback 接口，而且还能接收到请求结果。如果开发者自行实现接口，以String全文获得“json”结果，需要各别实现解析（Parsing）。
 
-If IapPlugin.AbsRequestCallback abstract class is implemented as seen below and passed as parameters at the time of request (query, payment), the request results can be received in the type of Data Class. 
+但是如下实现IapPlugin.AbsRequestCallback抽象类，请求（查询或支付）时作为参数传递，将会收到数据类形式的结果。
 
 
-> Listener is managed as WeakReference, so a listener must not be created and passed as an anonymous class within method. 
-> (As of SDK v16.03.00 release, the listener is managed as StrongReference. So the mentioned above is not applicable) 
+> 以弱引用（WeakReference）来管理Listener，因此，在方法中不可创建匿名类（anonymous class）传送。（从SDK v16.03.00 变更为强引用（StrongReference）则可以忽略。）
 
 ```{java}
 
 private IapPlugin.AbsRequestCallback mAbsRequestCallback = new IapPlugin.AbsRequestCallback() {
         @Override
         protected void onResponse(Response response) {
-            // Receive normal responses 
+            // 正常接收回应
         }
 
         @Override
         public void onError(String reqid, String errcode, String errmsg) {
-            // Error occurs
+            // 发生错误
         }
     };
 ```
 
 <br>
-Error codes and messages are passed through onError() method in RequestCallback interface.
+此为RequestCallback接口的onError() 方法，传递错误代码和错误信息。
 
-> Refer to Reference for onError codes and the definition of messages.
+> onError错误代码和信息定义请见引用
 > 
-- reqid : request ID
-- errcode: error code
-- errmsg: error message
+- reqid : 请求ID
+- errcode: 错误代码
+- errmsg: 错误代码
 
 <br>
 
-### Response Class
+### Response类
 
-This class has the response to your request. The response result includes object-type values. It is sent as parameters on the onResponse call (callback) of IapPlugin.AbsRequestCallback. 
-This class converts the string-type results received from the server into the type of data class. 
+此为Response类（以对象形式存有结果）。IapPlugin.AbsRequestCallback的onResponse呼叫（回调）时作为参数传送。
 
-In the previous versions, developers directly convert the results through the helper package in the sample project. However, a modification is made in the version (16.xx.xx) onward to pass the converted results to the developer.
-All the fields allow direct access as public.
+I该类将从服务器收到的String形式的结果切换为Data class形式。However, a modification is made in the version (16.xx.xx) onward to 开发者使用旧版时，通过样式工程的helper包自行切换，但新版被修改为先切换后传输结果。
+所有Field作为public直接切入。
 
-> All the fields could be null. If information is not received from the server, the default value will be null. 
+
+> 所有Field有可能是null。从服务器中未收到信息的部分都基本上设为null。
 
 ```{java}
 
@@ -450,9 +448,9 @@ public static class Status {
 
 <br>
 
-### ProcessType Enum 
+### ProcessType Enum说明 
 
-This enum defines the type of request processing.
+定义请求处理类型的enum。
 ```{java}
 
 public enum ProcessType {
@@ -461,60 +459,60 @@ public enum ProcessType {
 }
 ```
 
-It is recommended to set FOREGROUND_IF_NEEDED by default.
-In some cases, UI exposure is requested in the processing of request. For instance:
+建议设为FOREGROUND_IF_NEEDED。
+请求处理过程中需要显示UI的部分如下：
 
 
-- Permission request screen
-- ONE store service(OSS) installation request screen
-The cases mentioned above exist. If you want stop the request in these cases and receive error, request BACKGROUND_ONLY.
+- 请求权限画面
+- 请求ONE Store Service(OSS)安装画面
+如果想要中断以上状况时的请求，并接收错误信息，可用BACKGROUND_ONLY发送请求。
 
 <br>
 
-## <span id="example_request">Example(Request)</span>
+## Example（请求）
 
-- Initialization
+- 初始化
 
 ```{java}
 
-// Declare IapPlugin reference
+// IapPlugin 引用本文
 private IapPlugin mPlugin;
 
-// Declare and create class to receive request results (query/payment)
+// 对收到请求结果（查询和支付）类的声明和创建
 private IapPlugin.AbsRequestCallback mAbsRequestCallback = new IapPlugin.AbsRequestCallback() {
 	@Override
 	protected void onResponse(Response response) {
-		// Callback
+		// 回应
 	}
 
 	@Override
 	public void onError(String reqid, String errcode, String errmsg) {
-		// Error
+		// 错误
 	}
 };
 
 ...
 
-// Create object and save reference for requests
+// 为请求而创建对象，并储存引用
 mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 
 ```
 
-- Payment Request
+- 请求支付
 
 ```{java}
 
-// Create PaymentParams object for payment
+//为支付而创建 PaymentParams对象
 PaymentParams params = new PaymentParams.Builder("OA00123456", "0910012345").build();
 
 ...
 
-// Payment request
+// 支付请求
 mPlugin.sendPaymentRequest(mAbsRequestCallback, params);
 
 ```
 
-- Check Purchase History
+- 购买记录查询
 
 ```{java}
 
@@ -522,7 +520,7 @@ mPlugin.sendCommandPurchaseHistory(mAbsRequestCallback, ProcessType.FOREGROUND_I
 
 ```
 
-- Get Title/Description
+- 获取商品信息
 
 ```{java}
 
@@ -530,7 +528,7 @@ mPlugin.sendCommandProductInfo(mAbsRequestCallback, ProcessType.FOREGROUND_IF_NE
 
 ```
 
-- Check Purchase Availability
+- 确认是否可购买
 
 ```{java}
 
@@ -538,7 +536,7 @@ mPlugin.sendCommandCheckPurchasability(mAbsRequestCallback, ProcessType.FOREGROU
 
 ```
 
-- Change the Status of Purchased Product
+- 变更已购买的商品状态
 
 ```{java}
 
@@ -546,67 +544,67 @@ mPlugin.sendCommandChangeProductProperties(mAbsRequestCallback, ProcessType.FORE
 
 ```
 
-- Function for e-Receipt Verification
+- 为电子发票验证的函数
 
 ```{java}
 
-//Declare and create class to receive request results (e-receipt verification)
+//对收到请求结果（电子发票验证）类的声明和创建
 private ReceiptVerificationTask.AbsRequestCallback mRvRequestCallback = new ReceiptVerificationTask.AbsRequestCallback {
   
     @Override
     protected void onResponse(VerifyReceipt response) {
-    	// Callback
+    	// 回应
     }
 
     @Override
     public void onError(int code) {
-    	// Error
+    	// 错误
     }
 };
     
 ...
 
-// Request e-receipt verification
+// 请求电子发票验证
 mPlugin.sendVerifyReceiptRequest(mRvRequestCallback, response.result.txid, "OA00123456", response.result.receipt);
 
 ```
 
 <br>
 
-## <span id="example_response">Example(Callback)</span>
+## Example（回应）
 
-- Payment Callback
+- •	支付回应
 
 ```{java}
 
 @Override
 protected void onResponse(Response response) {
-	// Success code
+	// 成功代码
 	final String successCode = "0000";	
 	
-	// Success confirm
+	// 确认成功
 	if (successCode.equals(response.result.code)) {
-		// Payment success
+		// 支付成功
 	}
 }
 
 ```
 
-- •	Check Purchase History
+- 购买记录查询
 
 ```{java}
 
 @Override
 protected void onResponse(Response response) {
-	final String successCode = "0000"; // Check success code
+	final String successCode = "0000"; // 查询成功代码
 	if (successCode.equals(response.result.code)) {
-		// Confirm the purchase history of specific product
-		// Get the desired product since there are multiple products in the result
+		// 特定商品购买记录查询
+		// 结果中有多个商品，获得了所需的商品
         for (Response.Product p : response.result.product) {
-            // Check product verification success
+            // 确认商品认证是否成功
             final String successStatusCode = "PH00";
             if (successStatusCode.equals(p.status.code)) {
-                //Get the information you want from Product p
+                //在Product p中获得所需的商品
             }
         }
 	}
@@ -614,36 +612,36 @@ protected void onResponse(Response response) {
 
 ```
 
-- •	Get Title/Description
+- •	获取商品信息
 
 ```{java}
 
 @Override
 protected void onResponse(Response response) {
-	final String successCode = "0000"; // Check success code
+	final String successCode = "0000"; // 查询成功代码
 	if (successCode.equals(response.result.code)) {
-		// Confirm specific product information
-		// Get the desired product since there are multiple products in the result
+		// 确认特定商品信息
+		// 结果中有多个商品，获得了所需的商品
         for (Response.Product p : response.result.product) {
-	        // Get the information you want from Product p
+	        // 在Product p获的了所需的信息
         }
 	}
 }
 
 ```
 
-- Check Purchase Availability
+- 确认是否可购买
 
 ```{java}
 
 @Override
 protected void onResponse(Response response) {
-	final String successCode = "0000"; // Check success code
+	final String successCode = "0000"; // 查询成功代码
 	if (successCode.equals(response.result.code)) {
 		if (response.result.product != null && response.result.product.size() > 0) {
             Response.Product p = response.result.product.get(0);
 			if (p.purchasability) {
-				// Purchase is available
+				// 可购买
             }
         }
 	}
@@ -651,19 +649,19 @@ protected void onResponse(Response response) {
 
 ```
 
-- Change the Status of Purchased Product
+- 变更已购买的商品状态
 
 ```{java}
 
 @Override
 protected void onResponse(Response response) {
-	final String successCode = "0000"; // Check success code
+	final String successCode = "0000"; // 查询成功代码
     if (successCode.equals(response.result.code)) {
         if (response.result.product != null && response.result.product.size() > 0) {
             Response.Product p = response.result.product.get(0);
-            final String successStatusCode = "CS00"; // Success result code that indicates the product status is changed
+            final String successStatusCode = "CS00"; // 商品状态变更成功结果代码
             if (successStatusCode.equals(p.status)) {
-                // Cancel auto renewal subscription
+                // 取消自动支付商品
             }
         }
     }
@@ -675,13 +673,13 @@ protected void onResponse(Response response) {
 
 @Override
 protected void onResponse(Response response) {
-	final String successCode = "0000"; // Check success code
+	final String successCode = "0000"; // 查询成功代码
     if (successCode.equals(response.result.code)) {
         if (response.result.product != null && response.result.product.size() > 0) {
             Response.Product p = response.result.product.get(0);
-            final String successStatusCode = "SP00"; // Success result code that indicates the product status is changed
+            final String successStatusCode = "SP00"; // 商品状态变更成功的结果代码
             if (successStatusCode.equals(p.status)) {
-                // Success in the deduction of the item
+                // 扣除道具成功
             }
         }
     }
@@ -689,19 +687,19 @@ protected void onResponse(Response response) {
 
 ```
 
-- Function for e-Receipt Verificaiton
+- 为电子发票验证的函数
 
 ```{java}
 
 @Override
 public void onResponse(final VerifyReceipt verifyReceipt) {
-    // Success code
+    // 成功代码
     final Integer successStatusCode = 0;
     final String successDetailCode = "0000";
     if (successStatusCode == verifyReceipt.status && successDetailCode.equals(verifyReceipt.detail)) {
         if (verifyReceipt.product != null && verifyReceipt.product.size() > 0) {
             VerifyReceipt.Product p = verifyReceipt.product.get(0);
-            // Get the information you want from Product p
+            // 在Product p中获得了所需的信息
         }
     }
 }
@@ -710,115 +708,114 @@ public void onResponse(final VerifyReceipt verifyReceipt) {
 
 <br>
 
-# In-App Purchase Test
+# 应用内支付测试
 
-Once the IAP SDK is applied to an App, the App must undergo Self Test before a review request for the App is made. Without the billing log and purchase history generated as a result of normal Self Test (developer center), the App cannot go through the inspection procedure and cannot be published. 
+应用适用完IAP SDK后，在申请审核之前，必须进行自行测试进程。只要是通过正常性测试而产生的付费记录和购买记录，开发者平台就能进行审核，让开发商上架商品正式销售。
 
-> Additional tests on the commercial server have a range of restrictions. 
-> Therefore, once the Self Test is completed, the inspection request can be made after just switching to commercial server settings.
+> 要附加进行商用服务器的测试，有各种限制。
+> 因此，测试完毕后，只切换为商用服务器模式，也能进行审核申请。
 
 
-## Register Test Device
+## 注册测试用终端
 
-Select [In-App] tap and click [Test] botton at [My Applications] page
+【商品现状】页面中，进入【应用内商品信息】后，点击【测试】按钮。
+ 
+
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_device_1.png "Self-test for In-app product.png")
 
 
-Once [Test] button is clicked, the Self Test window pops up as seen below. Register information to be used for the Self Test, including the MDN (Mobile Device Number) of the test device, T-store Cash, etc. in [Test] tap. 
-
-The Self Test is available only when the test phone number registered in the test device is used.
+点击【测试】将跳出【自行测试】提示窗。进入【测试终端】，注册要测试的终端MDN和测试用T商店的T币。只有用【测试终端】中的注册的测试编号，才能进行测试。
 
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_device_2.png "Setup information for In-app self-test.png")
 
 
-> **Set Required Self Test** 
-> 
-If you have difficulty in performing the Self Test as a foreign developer or you use the devices that are not supported by ONE store, use “IAP Setting App”, and you can run a normal test. 
+> **自行测试的强行设置** 
+> 境外开发商或使用ONE商店不支持的手机用户，使用“IAP Setting APP”就能进行正常性测试。请下载上面的应用，根据以下说明进行设置
 Download the App above, and set up the App following the instructions below.
 >
-<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [Download IAP Setting App](http://dev.onestore.co.kr/devpoc/reference/attach/iap_mdn_setting.apk/TstoreDevCenter/Tools_IAP)</a>
+<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [下载IAP设定应用](http://dev.onestore.co.kr/devpoc/reference/attach/iap_mdn_setting.apk/TstoreDevCenter/Tools_IAP)</a>
 >
->>1. Check "Enable Setting".
-2. Set up "Mobile Operator (Carrier)"and enter "Mobile Phone Number(MDN)".
-3. Click "Save" button and save the setting.
-4. Set "Foreign dev mode" to "true" at "Setup State".
-5. Turn off Settings App and test the App
+>>1. 请选择“Enable Setting”。
+2. 选定“移动通信公司（Carrier）”并输入手机号码（MDN）。
+3. 请按下“Save”按钮。
+4. 将在“Setup State”的“Foreign dev mode”设为“true”。
+5. 关掉设置应用，然后进行测试。
 
-## Set up In-App Product Test
+## 应用内商品测试的设置
 
- [Settgin per In-App] tap in the Self Test pop-up window shows a list of In-App products for an App you want to test. Select any In-App products in the list that you want to test and move to the page to configure the test environment for indicidual In-App products. If you click [In-App Title], you can move to the test configuration page. 
+ 自行测试提示窗中【各别商品设置】选项将显示要测试的应用内商品列表。在列表中选择要测试的一个应用内商品，这时将跳转到各别应用商品测试环境设置页面。只点击应用内商品提标则跳转到相应页面。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_setup_selftest_1.png "List of In-apps registered.png")
 
-You can test various situations in the test configuration page for In-App products. If you choose one of the values shown in [Customized Result] and click [Save] button, you can move to the previous In-App product list. 
+可在应用内商品测试环境设定页面中选择多种情况的支付进行测试。选择【结果设置】中所显示的任意一值并点击【储存】时，页面将移动至之前应用内商品的目录页面。
 
-Billing can be made only when “Normal” is selected in [Customized Result]. Billing cannot be made when the rest of the values are chosen. 
-
+只有点击了【结果设置】中的“正常”才会付款，若选择其他则不会付款。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_setup_selftest_2.png "Setup In-app self-test environment.png")
 
-## Perform Test
+## 进行测试
 
-Run a completely-developed App, and then purchase/test an In-App for which Customized Result is already set. Once the payment is successful, the test result of the corresponding In-App product is changed to Y as seen below.
+执行已开发完毕的应用后，购买结果设置完毕的应用内商品，并进行测试。测试成功， 相应应用内商品测试结果则变更为“Y”。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest.png "In-app self-test result.png")
 
-## Check Billing
+## 付款查询
 
-In [Billing Logs] tap in the Self Test pop-up window, you can confirm the test result according to the test configuration, which was set in the previous stage. [Customized Result Billing Test Result] row shows the value of “Customized Result”set in the previous stage and the “Succes” or “Failure” of the billing test.
+在【自行测试】提示窗的【付款记录查询】中，可以根据在上一步设置的测试环境确认测试结果。【结果设置付款结果】里显示在上一步设置的“结果设置”值和付款结果，比如“成功”或“失败”。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_1.png "Test result of In-app self-test_success.png")
 
 
-If you want to check the details of billing failure log, please select a billing log, which has a billing test result of “Failure”. You will be moved to the detailed information log tab and can identify the cause of error as seen below.
+如果选择付款结果为“失败”的付款记录，将跳转到如下详细页面，可查看失败原因。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_2.png "Test result of In-app self-test_failed.png")
 
-## Commercial Test
+## 商用测试
 
-The status of App determines if the commercial test is available or not. 
+根据商品的状态，有时可进行商用测试，有时不可进行商用测试。
 
-* __Draft__ : the test is not available. -1001 error occurs in the process of connecting to the IAP SDK [refer to IAP Reference Result Code ](./IAP-Reference-Result-Code)
-* __In Review__
-	* As for reviewing a new App: the test is not available (no App is published)
-	* As for reviewing an App update: the test is available only for Published App
-* __Published__ : the test is available
+* __注册中__ : 不可测试，与应用SDK连接的过程中会发生“-1001”错误 [请见结果码引用](./IAP-Reference-Result-Code)
+* __审核中__
+	* 第一次审核：不可测试（没有销售中的商品）
+	* 应用更新审核：只对销售中的商品可以进行测试
+* __销售中__ : 可以测试
 
 <br>
 
-# Request Review
+# 申请审核
 
-You can distribute and publish Apps after completing the commercial payment test through App Review in ONE store developer center. Once the Self Test is completed, the developer is required to build the App and request review after changing the development server settings applied to the App into the commercial server settings. 
+IAP商品必须通过ONE商店开发者平台审核过程，并进行商用测试，才能发布销售。开发者在自行测试完毕后，将应用设置方式从开发用服务器改为商用服务器，申请审核业务。
 
 
- [Request for Review] button is activated only when the test results of ALL In-App products are “Y”. Otherwise, the button is not activated.
- > For more detail, refer to  [IAP Developer Guide]() 
+ 应用内商品测试结果都要“Y”，如果有不是“Y”的商品，审核申请按钮不会激活。
+
+ > 详情请见商品注册指南 [IAP Developer Guide]() 
 
 ```{java}
-// For debug
+// 调式用
 //mPlugin = IapPlugin.getPlugin(activity, IapPlugin.DEVELOPMENT_MODE);
 
-// For commercialize
+// 商用
 mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 ```
 
 <br>
 
-# Refund In-App Purchase
+# 应用内支付退款
 
 
-For the user who requests purchase cancellation for reasons, such as the items not provided in the App that he/she purchased, the cancellation procedure is as follows:
+用户对已经购买的应用内商品，因道具未发放等理由，请求取消购买时，其取消步骤如下。
 
-1. The user sends a purchase cancellation request to the developer or ONE store customer center.
-1. The developer identifies the purchase history at the developer center and makes a request to cancel the purchase.
-1. ONE store’s department in charge confirms the request and addresses the cancellation of the purchase.
+1. 1.	用户向开发商或ONE商店客户中心申请取消购买
+1. 2.	开发商在开发者平台确认支付记录后，申请取消购买
+1. 3.	ONE商品有关部门确认此案后进行取消购买
 
 
-> You can identify the customer’s purchase history as follows: 
+> 确认客户购买记录的方法如下。
  
-1. Developer Center > Customer Support > Manage TxID Purchase History
-2. Developer Center > Directly Inquire > Voice of Customer (VOC)> See Details (pop-up)
+1. 1.	开发者平台 > 客户支援中心 > TxID购买记录管理
+2. 2.	开发者平台 > 直接沟通 > 客户VOC>详细查询（弹窗）
 
-Fore more detail, refer to  [CS Developer Guide](https://github.com/ONE-store/inapp-sdk/wiki/CS-Developer-Guide)
+详情请见 [客户管理指南](https://github.com/ONE-store/inapp-sdk/wiki/CS-Developer-Guide)
