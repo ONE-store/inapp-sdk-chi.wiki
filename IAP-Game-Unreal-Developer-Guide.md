@@ -1,36 +1,36 @@
-This instruction guide is to help you apply the IAP SDK to an Android App, which uses Unreal. To this end, OnestoreIapHelper (hereafter referred to as “OIAPhelper”) is provided. 
+本文是在使用Unreal的安卓应用程序中帮助IAP SDK适用的说明书。为此，ONE商店提供OnestoreIapHelper（ONE商店应用内支付助手），以下称OIAPhelper。
 <br>
 
-### 1. About OIAPhelper 
+### 1. OIAPhelper介绍
 ----
-OIAPhelper is a **sample guide code** that calls methods related to payment within the IAP SDK and sends response results to the native level. Since the response results are passed through the native methods defined in the OIAPhelper, **such methods MUST be implemented in the engine stage (or otherwise in the native level).** 
+OIAPhelper是一种示例代码，呼叫IAP SDK内有关支付的方法，并将返回结果向本地层次传递。由于通过OIAPhelper里所定义的本地方法（本地方法）来传递返回结果，**OIAPhelper里所定义的本地方法必须实现于引擎（或其他本地层次）。**
 <br>
 
 |Folder|File Name|Description|
 |----|----|----|
-|UE4/src|OnestoreIapHelper.java|This is a sample guide code to connect to IAP SDK’s payment API <br><br> This code passes the results of calling via native methods
+|UE4/src|OnestoreIapHelper.java|为与IAP SDK 支付API连接的示例代码  <br><br> T呼叫结果时通过本地方法（native methode）传递
 
 
-### 2. How to Apply OIAPhelper 
+### 2. OIAPhelper适用
 ---
 
-You are required to connect OIAPhelper to the engine to use the API provided in the IAP SDK (.jar)
+为了使用 IAP SDK(.jar)所提供的API，将OIAPhelper与引擎连接。
 
-1) Copy the latest IAP SDK(.jar) to the work project libs folder
+1) 将最新IAP SDK(.jar)复制到工程 libs文件夹
 
-2) Copy OnestoreIapHelper.java file to the engine folder below (the folder where GameActivity.java exists).
+2) 将OnestoreIapHelper.java复制到下面引擎文件夹（有GameActivity.java的文件夹）
     
     \Engine\Build\Android\Java\src\com\epicgames\ue4\
 
-3) Edit GameActivity.java 
+3) 修改GameActivity.java
   
-  Declare import 
+ import声明
 
   ```{java}
   import com.epicgames.ue4.OnestoreIapHelper;
   ```
   <br>
-  Add methods related to OIAPhelper
+  增加有关OIAPhelper的方法 
 
   ```{java}
     // Onestore manager objects
@@ -152,9 +152,7 @@ You are required to connect OIAPhelper to the engine to use the API provided in 
   }       
   ```
 
-4) Modify AndroidJNI.h and Android.cpp files
-  You are required to edit AndroidJNI.h and AndroidJNI.cpp files in the Native area to access the methods defined in the Java area. 
-These files are located in the paths below (based on UE4 4.12):
+4) 修改AndroidJNI.h 以及Android.cpp：为了从Native领域切入Java领域（GameActivity.java类）所定义的方法，需要修改AndroidJNI.h文档和 AndroidJNI.cpp文档。该文档位于以下路径（以UE4 4.12 为准）
 
 > \Engine\Source\Runtime\Launch\Private\Android\AndroidJNI.cpp
 > \Engine\Source\Runtime\Launch\Public\Android\AndroidJNI.h
@@ -236,17 +234,17 @@ void FJavaWrapper::FindClassesAndMethods(JNIEnv* Env)
     AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg = FindMethod(Env, GameActivityClassID, "AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg", "(Ljava/lang/String;Ljava/lang/String;)V",bIsOptional);
 ```
 
-Through the actions above, you can access the methods written in GameActivity in the Native area via FindClassesAndMethods, which is a member function of JavaWrapper class, and you can call and use when payment is needed. <br><br>
+通过上述步骤，在Nitive领域，可以通过JavaWrapper类所含的FindClassesAndMethods函数，切入到GameActivity中的方法，在需要支付的时候呼叫使用即可。 <br><br>
 
-5) Callback for payment request is passed via the native methods defined in OnestoreIapHelper.java. Therefore, the corresponding methods must be implemted in the Native area. In general, the logic is implemented, including verifying e-receipt information (servet to server) based on the payment request and providing items accordingly.<br><br>
+5) 实现本地方法：对于支付的回调是通过OnestoreIapHelper.java里所定义的本地方法来传递，因此应该在native领域中实现相应方法。一般来说，会实现作为支付回应的电子发票信息验证（服务器间服务器），以及根据该动作的道具发放等逻辑。<br><br>
 
-6) The Android Manifest must be set to allow normal connections to the IAP SDK in Android settings. The setup can be made as seen below in the project settings menu of the Unreal engine. 
+6) 安卓设置：为了与IAP SDK正常连接，必须对安卓Manifest重新设置。可以在Ureal引擎工程设置菜单中操作，详情如图。
+ 
+
 
 ![enter image description here](https://raw.githubusercontent.com/wiki/ONE-store/inapp-sdk/images/unreal01_setup.png)
 
-There are three types of additional information as follows:
-Meta-data settings are added to 'Extra Settings for section..' and permission settings to 'Extra Permissions..'
-
+附加信息有以下三种。将Meta-data添加于“Extra Settings for section..”项，将Permission添加于“'Extra Permissions..”项。
 
 **Meta-data**
 ```{java}
@@ -265,7 +263,7 @@ Meta-data settings are added to 'Extra Settings for section..' and permission se
 ```
 
 <br>
-Example manifest file for Android In-App Billing Service
+安卓（android）应用内支付服务manifest文档的案例
 
 ```{java}
 <?xml version="1.0" encoding="utf-8"?>
@@ -307,8 +305,8 @@ Example manifest file for Android In-App Billing Service
 </manifest>
 ```
 
-### 3. Implement In-App Purchase
-#### Initialization
+### 3. 实现应用内支付
+#### 初始化
 -----
 
 ```{java}
@@ -326,7 +324,7 @@ public void AndroidThunkJava_OnestoreIapSetupService(boolean isDebugMode) {
 ```
 <br>
 
-#### Payment Processing
+#### 支付（payment）处理
 ---
 
 ```{java}
@@ -346,7 +344,7 @@ public native void nativeOnPaymentError(String reqId, String errCode, String err
 
 <br>
 
-#### Query Processing
+#### 查询（Query）处理
 ---
 
 ```{java}
@@ -413,9 +411,10 @@ public native void nativeOnCommandError(String reqId, String errCode, String err
 
 <br>
 
-#### e-Receipt Verification Processing
+#### 电子发票验证处理
 ---
-This feature verifies the receipt of the payment result. The use of this feature is recommended only when there is no separate development server. If possible, it is recommended to make a call via server API in the development server 
+对支付后发票进行验证。建议在没有专门开发服务器时使用，且最好通过开发服务器的服务端API来呼叫。
+
 <br> 
 **Reference : [IAP Reference Server API](./IAP-Reference-Server-API)**
 
