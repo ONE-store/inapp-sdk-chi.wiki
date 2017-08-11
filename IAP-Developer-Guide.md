@@ -48,7 +48,7 @@ ONE商店支付系统不同于谷歌IAB，必须提早区分应用内商品类�
  应用内商品目录（CSV）可先在GoolePlay开发者凭条、NAVER应用商店开发者平台等下载，简单地编辑后统一注册。
  
  1. 在他公司开发者平台中下载应用内商品目录
- 1. 2.	下载ONE商店开发者平台的上传格式或者点击链接 [link.](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(图中①)**
+ 1. 下载ONE商店开发者平台的上传格式或者点击链接 [链接](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(图中①)**
  1. 将他公司CSV文档复制后贴在格式中
  1. 将文档（Xls）上传于ONE商店开发者平台  **(图中②)**
  1. 确认所注册的应用内商品AID和商品ID
