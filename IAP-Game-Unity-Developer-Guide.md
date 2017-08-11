@@ -1,48 +1,49 @@
-This instruction guide is to help you apply the IAP SDK for an Android App in Unity3D environment.
+本文为Unity3D环境下安卓应用中的IAP SDK使用说明书。
 
-You can download default libraries (unity_adaptor) and test Apps related to Unity at  [Download](./IAP-Download).
+Unity的基本Library（unity_adator）和测试应用，可至下载页面下载。
 
-All the Unity-related libraries and the test Apps provide source and project, and the developers are required to modify and use them according to their use. 
+ONE商店所提供有关Unity的Library和测试应用，还提供其源代码和工程，建议开发商根据自己的需要修改使用。
 
-> * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Library project to apply the IAP to Unity
-> * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) :Unity application project implemented with unity_adaptor
+
+> * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : 将IAP适用于Unity的Library工程
+> * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : U使用unity_adaptor而实现的Unity应用工程
 
 <br>
 
-# In-App Purchase Model in Unity 3D
+# 在Unity 3D中的应用内支付模型
 
-## Relations with IAP SDK
-You can use the library provided for In-App purchase (iap_plugin) without modification. Additional library (unity_adaptor) is generated to allow you to use this in the Unity3D layer. You can directly use this in the script file (IapSample.cs).
+## 与IAP SDK的关系
+使用为应用内支付提供的Library（iap_plugin）即可。为了在Unity3D Layer中使用，制成了另一Library（unity_adaptor），这可在脚本文件（IapSample.cs）直接使用。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/unity01.png)
 
 <br>
 
-## Description of Library 
-|File Provided |Description|Remarks|
+## 关于Library的说明
+|所提供的文档 |说明|备注|
 |-----|-----|-----|
-|libs/iap_plugin_[version]_[build date].jar|This is the IAP library||
-|libs/unity_adaptor_[version]_[build date].jar|This is the Unity3D Adaptor library||
-|src/IapSample.cs|This is an example file implemented with request and callback||
-|src/AndroidManifest.xml|This is a file declared with meta-data and Default Acticity||
-|src/Response.cs|This is used for parsing the JSON-format result||
-|src/Error.cs|This is used for parsing the JSON-format result||
-|src/Response.cs|This is used for parsing the JSON-format result||
+|libs/iap_plugin_[版本]_[创建日期].jar|IAP Library||
+|libs/unity_adaptor_[版本]_[创建日期].jar|Unity3D Adaptor library||
+|src/IapSample.cs|实现请求和回调的例子文档||
+|src/AndroidManifest.xml|声明meta-data和Activity文档||
+|src/Response.cs|对json格式结果进行解释时使用||
+|src/Error.cs|对json格式结果进行解释时使用||
+|src/Response.cs|对json格式结果进行解释时使用||
 
 <br>
 
-# Implement In-App Purchase
-The description below is based on unity_sample project and IapSample.cs
+# 实现应用内支付
+本文主要以unity_sample工程和IapSample.cs为主进行介绍。
 
 
-## Add Library to Unity3D Project
+## 将Library添加于Unity3D工程中
 
->Place AndroidManifest.xml and library in /Assets /Plugins /Android
+>将AndroidManifest.xml和Librari配置于/Assets/Plugins/Android中。
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/unity02.png)
 
 
-## Initialization
+## 初始化
 
 ```{c#}
 	//-----------------
@@ -52,83 +53,83 @@ The description below is based on unity_sample project and IapSample.cs
 	currentActivity = unityPlayerClass.GetStatic<AndroidJavaObject> ("currentActivity");
 
 	if (currentActivity != null) {
-		// Initialize RequestAdapter
+		// RequestAdapter 初始化
 		// ---------------------------------
-		// Clean up function parameters 
+		// 函数parameter整理
 		// ---------------------------------
-		// (1) Class name to receive callback
+		// (1) 回调类名称
 		// (2) Activity Context
-		// (3) debuggable
+		// (3) 调式与否
 		iapRequestAdapter = new AndroidJavaObject("com.onestore.iap.unity.RequestAdapter", "IapSample", currentActivity, false); //Release
 		//iapRequestAdapter = new AndroidJavaObject("com.onestore.iap.unity.RequestAdapter", "IapSample", currentActivity, true); //Debug
 	}
 ```
 
-## Query Processing
+## 查询（Command）处理
 
->Requests are made using iapRequestAdapter, and callbacks are received in common.
+>通过apRequestAdapter发送请求，并进行回调。
 
 ```{c#}
 	//------------------------------------------------
 	//
-	// Command - Request
+	// 函数parameter整理
 	//
 	//------------------------------------------------
 	public void RequestPurchaseHistory() 
 	{
 		// ---------------------------------
-		// Clean up function parameters
+		// 函数parameter整理
 		// ---------------------------------
-		// (0) Method name : Check purchase history
+		// (0) 方法名称：购买记录查询
 		// ---------------------------------
-		// (1) Expose UI if needed
+		// (1) 必要时显示UI
 		// (2) appId
 		// (3) productIds
 		// ----------------------------------
 		string[] productIds = {"0910024112"};
 		iapRequestAdapter.Call ("requestPurchaseHistory", false, "OA00679020", productIds);
-		//iapRequestAdapter.Call ("requestPurchaseHistory", true, "OA00679020", productIds); // Background only without UI exposure
+		//iapRequestAdapter.Call ("requestPurchaseHistory", true, "OA00679020", productIds); // 不显示UI，以Background运行
 	}
 
 	public void RequestProductInfo() 
 	{
 		// ---------------------------------
-		// Clean up function parameters
+		// 函数parameter整理
 		// ---------------------------------
-		// (0) Method name : Check product information
+		// (0) 方法名称：商品信息查询
 		// ---------------------------------
-		// (1) Expose UI if needed
+		// (1) 必要时显示UI
 		// (2) appId
 		// ----------------------------------
 		iapRequestAdapter.Call ("requestProductInfo", false, "OA00679020");
-		//iapRequestAdapter.Call ("requestProductInfo", true, "OA00679020"); // Background only without UI exposure
+		//iapRequestAdapter.Call ("requestProductInfo", true, "OA00679020"); //不显示UI，以Background运行
 	}
 
 	public void RequestCheckPurchasability() 
 	{
 		// ---------------------------------
-		// Clean up function parameters
+		// 函数parameter整理
 		// ---------------------------------
-		// (0) Method name : Check purchase availability
+		// (0) 方法名称 : 查询是否可购买
 		// ---------------------------------
-		// (1) Expose UI if needed
+		// (1) 必要时显示UI
 		// (2) appId
 		// (3) productIds
 		// ----------------------------------
 		string[] productIds = {"0910024112"};
 		iapRequestAdapter.Call ("requestCheckPurchasability", false, "OA00679020", productIds);
-		//iapRequestAdapter.Call ("requestCheckPurchasability", true, "OA00679020", productIds); // Background only without UI exposure
+		//iapRequestAdapter.Call ("requestCheckPurchasability", true, "OA00679020", productIds); // 不显示UI，以Background运行
 	}
 
 	public void RequestSubtractPoints() 
 	{
 		// ---------------------------------
-		// Clean up function parameters
+		// 函数parameter整理
 		// ---------------------------------
-		// (0) Method name : Request to change product properties
+		// (0) 方法名称：商品属性变更请求
 		// ---------------------------------
-		// (1) Expose UI if needed
-		// (2) action(the deduction of the item)
+		// (1) 必要时显示UI
+		// (2)action（扣除道具）
 		// (3) appId
 		// (4) productIds
 		// ----------------------------------
@@ -140,18 +141,18 @@ The description below is based on unity_sample project and IapSample.cs
 	public void RequestCancelSubscription() 
 	{
 		// ---------------------------------
-		// Clean up function parameters 
+		// 函数parameter整理
 		// ---------------------------------
-		// (0) Method name : Request to change product properties 
+		// (0) 方法名称：商品属性变更请求
 		// ---------------------------------
-		// (1) Expose UI if needed
-		// (2) action(cancellation of auto-renewal)
+		// (1) 必要时显示UI
+		// (2) actiong（取消自动支付）
 		// (3) appId
 		// (4) productIds
 		// ----------------------------------
 		string[] productIds = {"0910042744"};
 		iapRequestAdapter.Call ("requestChangeProductProperties", false, "cancel_subscription", "OA00697454", productIds);
-		//iapRequestAdapter.Call ("requestChangeProductProperties", true, "cancel_subscription", "OA00697454", productIds); // // Background only without UI exposure
+		//iapRequestAdapter.Call ("requestChangeProductProperties", true, "cancel_subscription", "OA00697454", productIds); // // 不显示UI，以Background运行
 	}
 
 
@@ -176,7 +177,7 @@ The description below is based on unity_sample project and IapSample.cs
 ```
 
 
-## Payment Processing
+## 支付（Payment）处理
 
 ```{c#}
 	//------------------------------------------------
@@ -187,9 +188,9 @@ The description below is based on unity_sample project and IapSample.cs
 	public void RequestPaymenet()
 	{
 		// ---------------------------------
-		// Clean up function parameters 
+		// 函数parameter整理
 		// ---------------------------------
-		// (0) Method name : Request purchase
+		// (0) 方法名称：购买请求
 		// ---------------------------------
 		// (1) appId
 		// (2) productId
@@ -197,7 +198,7 @@ The description below is based on unity_sample project and IapSample.cs
 		// (4) tId
 		// (5) bpInfo
 		// ----------------------------------
-		iapRequestAdapter.Call ("requestPayment", "OA00679020", "0910024112", "UNITY결제", "TID_0123", "BPINFO_0123");
+		iapRequestAdapter.Call ("requestPayment", "OA00679020", "0910024112", "UNITY支付", "TID_0123", "BPINFO_0123");
     }
 
 
@@ -224,20 +225,20 @@ The description below is based on unity_sample project and IapSample.cs
 	}
 ```
 
-## e-Receipt Verification Processing
+## 电子发票验证处理
 
 ```{c#}
 	//------------------------------------------------
 	//
-	// e-Receipt verification - Request
+	// 电子发票验证请求
 	//
 	//------------------------------------------------
 	public void VerifyReceipt() 
 	{
 		// ---------------------------------
-		// Clean up function parameters 
+		// 函数parameter整理 
 		// ---------------------------------
-		// (0) Method name : Request purchase
+		// (0) 方法名称：购买请求
 		// ---------------------------------
 		// (1) appId
 		// (2) txId
@@ -249,7 +250,7 @@ The description below is based on unity_sample project and IapSample.cs
 
 	//------------------------------------------------
 	//
-	// e-Receipt verification - Callback
+	// 电子发票验证回调
 	//
 	//------------------------------------------------
 	public void ReceiptVerificationResponse(string result) 
@@ -268,30 +269,30 @@ The description below is based on unity_sample project and IapSample.cs
 ```
 
 
-## Termination Processing
+## 结束处理
 
 ```{c#}
 iapRequestAdapter.Call ("exit");
 ```
 
 
-## Parsing of Passed Results
+## 对结果的解析（Parse）
 
-All the results passed to Unity layer are delivered in JSON-format string. 
+所有以Unity layer传递的结果都以json格式的string传递。
 
-In addition, the resulting data classes can be provided as a file(C#) to assist with the resulting parsing.
+并且，为了帮助对结果的解析，还以C#文档提供数据类，可能会成为解析结果。
 
-* Response.cs : Data Class to load after parsing (query, payment) results
-* VerifyReceipt.cs : Data class to load electronic receipt verification results
-* Error.cs : Data class that will contain the results of error
+* Response.cs : 包含请求（查询、支付）解析结果的数据类
+* VerifyReceipt.cs : 有电子发票验证结果的数据类
+* Error.cs : 有错误结果的数据类
 
->  In **[unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample)**use the JsonUtility provided by the Unity version 5.0 or higher for parsing.
+>  要在 **[unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample)**中解析，请使用在Unity版本5以上提供的JsonUtility 类。
 >
->If the Unity version is lower than 5.0, you can parse the results using the existing JSON Parser. 
+>如果使用以下版本，请使用已有的Json Parser进行解析。
 
-### Response Example (Payment)
+### Response例子（支付）
 
-In case of SUCCESS, the result is the same as the outcome passed from the IAP SDK, and you can check it at **[IAP Sample Specification](./IAP-Sample-Specification)**
+成功结果相同于应用内支付SDK传送的结果，可通过 **[请求及回应例子](./IAP-Sample-Specification)**来确认。
 
 ```{json}
 {
@@ -301,7 +302,7 @@ In case of SUCCESS, the result is the same as the outcome passed from the IAP SD
 	"result":
 		{
 			"code":"0000",
-			"message":"request was successful.",
+			"message":"请求成功",
 			"count":1,
 			"txid":"TSTOREXXXX_..",
 			"receipt":"......."
@@ -309,16 +310,16 @@ In case of SUCCESS, the result is the same as the outcome passed from the IAP SD
 }
 ```
 
-### Error Example (Payment)
+### 错误案例（支付）
 
-In case of ERROR, the result is selectively passed, using the following values as a key. 
+如果出现错误，使用以下值，采取选择性传递。
 
-* requestId : request identifier
-* errorCode : error code for request
-* errorMessage : result message for error
+* requestId : 请求标识符
+* errorCode : 对请求的错误代码
+* errorMessage : 对错误的结果信息
 
 
-> Please note that some values are not passed in some cases 
+> 有时，会有无法传递的值，请留意。
 
 ```{json}
 {
@@ -331,14 +332,14 @@ In case of ERROR, the result is selectively passed, using the following values a
 
 <br>
 
-# When Modification IS Needed
+# 修改方法
 
->In some cases, the developer’s environment requires you to modify unity_adaptor library.
+>根据开发商条件，有时需要修改unity_adaptor Library。
 >
->In that case, you can generate unity_adaptor library by modifying **[Project](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor)**
+>遇到这种情况，通过修改 **[工程](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor)**创建unity_adaptor Library。 
 >
 
-## Project Configuration
+## 工程结构
 
 ```{java}
 ├── build.gradle
@@ -351,7 +352,7 @@ In case of ERROR, the result is selectively passed, using the following values a
 │   ├── build.gradle
 │   ├── libs
 │   │   ├── classes.jar
-│   │   └── iap_plugin_[version]_[build date].jar
+│   │   └── iap_plugin_[版本]_[创建日期].jar
 │   ├── proguard-rules.pro
 │   └── src
 │       └── main
@@ -374,17 +375,17 @@ In case of ERROR, the result is selectively passed, using the following values a
 ```
 
 
-## Description of Main File
-|File|Description|Remarks|
+## 关于主要文档的说明
+|文档|说明|备注|
 |-----|-----|-----|
-|RequestCallbackAdapter.java|This file receives requests from Unity layer and defines callback methods||
+|RequestCallbackAdapter.java|从Unity Layer接收请求后，定义回调方法。||
 
 
-## How to Build Library
->You can perform gradle build, using the following command in the project:
+## Library创建方法
+>在工程中，通过以下指令创建gradle。
 >
 >./gradlew buildUnityAdaptorJar
 >
->The result is located in the path below:
+>其结果在以下路径中。
 >
 >unity_adaptor/library/build/outputs/aar/unity_adaptor_[version]_[build date].jar
