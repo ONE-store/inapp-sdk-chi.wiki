@@ -153,21 +153,20 @@ iap_plugin 文件夹
     L iap_plugin_[version].jar
 ```
 
-> 详情参见引用和示例代码。[引用](./IAP-SDK-Reference) and [示例代码](./IAP-Reference-Result-Code)
-
+> 详情参见[引用](./IAP-SDK-Reference)和[示例代码](./IAP-Reference-Result-Code)。
 <br>
 
-## Set up Library
-Locate the library included in the IAP SDK in a proper position as seen below: 
+## Library配置
+包含在IAP SDK中的Library将配置于以下位置。
 
-> ex: [Project folder]/app/libs/
+> ex: [Project文件夹]/app/libs/
 
-Set up Build Script(ex: app/build.gradle) file to include the library. 
+设置在创建脚本（ex: app/build.gradle）里包含着Library。
 
  - Java Library (.jar)
 ```{gradle}
 dependencies {
-    compile files('libs/iap_plugin_[version]_[build date].jar')
+        compile files('libs/iap_plugin_[版本]_[创建日期].jar')
 }
 ```
  - Android Library (.aar)
@@ -181,24 +180,24 @@ allprojects {
 }
 
 dependencies {
-    compile(name:'iap_plugin_[version]_[build date]', ext:'aar')
+        compile(name:'iap_plugin_[版本]_[创建日期]', ext:'aar')
 }
 
 ```
 
-## Set up AndroidManifest.xml
+## AndroidManifest.xml 配置
 
-IAP version information must be set up in AndroidManifest.xml file for the normal operation of the IAP module. 
-If the information below is not set, normal operation will not work and App uploading will fail.
-From version 16.XX onward, you don’t have to declare permissions related to the IAP SDK in AndroidManifest.xml..
+为了正常启动IAP组件，应在 AndroidManifest.xml 文件中配置IAP版本信息。如果不配置以下内容，应用无法正常启动，并无法注册应用内商品。
 
-> In addition, you will also no longer need to implement runtime permissions for the SDK since the SDK processes response to the runtime permissions.
+> 新版不必在AndroidManifest.xml声明权限。
+并且，SDK原本需要运行时权限（Runtime Permission）对应，但这里提供的SDK不必另行处理。
 
 
-### Set up iap:api_version
-The App must set up all listed meta data. The value of **name** is fixed, however the value of **value** changes according to the API version.
 
-> As for version 16.XX.XX, enter the meta data as seen below.
+### iap:api_version设置
+应用必须设置所有列出的meta-data。name值是固定的，但value值是根据API版本变动。
+
+> 若是16.XX.XX版本，输入方法如下。
 
 ```{xml}
 <application ...... >
@@ -207,15 +206,15 @@ The App must set up all listed meta data. The value of **name** is fixed, howeve
       android:value="4" />
 ```
 
-### Changes in Orientation
+### 斟酌orientation的变更
 
-At the time when requests for payment or query (if UI is exposed) are made, Payment Activity with the portrait attribute is shown. 
+请求支付或查询（显示界面时）时，则显示有portrait属性的支付Activity。
 
-If the Payment Request Activity has the landscape attribute, the event that fetches changes to the system environment will take place. If there are no special settings, lifecycle functions (ex: onDestroy) can be called. 
+如果请求支付的Activity的属性为landscape，则发生系统环境变化，在无特别设置的情况下，有可能呼叫生命周期函数（如，onDestroy）。
 
-If IapPlugin instance and callback instance are regenerated in the Activity, a problem could occur where the callback is not received. 
+如果在Activity中再创建IapPlugin实例（instance）和回调实例，有可能无法正常收到回调。
 
-> You can easily solve the problem by setting the value of configChanges as seen below in the Activity, which uses IapPlugin
+> 较为简单的解决方法有使用IapPlugin的Activity配置configChanges值，具体方法如下。
 
 ```{xml}
 <activity 
@@ -226,49 +225,44 @@ If IapPlugin instance and callback instance are regenerated in the Activity, a p
 
 <br>
 
-## Package
+## 关于包的说明
 
-The IAP SDK provides three main packages. All can be implemented by using the com.skplanet.dodo package alone. 
+IAP SDK主要提供三个包。现在只用com.skplanet.dodo包，可实现所有功能。旧版SDK为了帮助实现功能，另外提供了helper包和pdu包。但，从API_VERSION 4开始不需要别个包。鉴于兼容性，加强了安全性，将这些功能都包含在SDK里面。
 
-
-In the previous versions, helper and pdu packages were separately provided to help the implementation. API_VERSION 4 does not require the use of these packages. However, the packages with enhanced reliability are included in the SDK to take into account backward compatibility.
-
-|Component |Description |
+|包名|说明 |
 |-----|-----|
-|com.skplanet.dodo | This has a class required for implementation 
-|com.skplanet.dodo.helper | This is provided for the previous versions
-|com.skplanet.dodo.pdu | This is provided for the previous versions
+|com.skplanet.dodo | 有为实现功能的必选类 
+|com.skplanet.dodo.helper | 旧版所提供的内容
+|com.skplanet.dodo.pdu | 旧版所提供的内容
 
 
 <br>
 
-## Class
+## 关于类的说明
 
-The IAP SDK uses an asynchronous method where requests are made to IapPlugin and results are delivered through listener. 
-
-The developer has to define and implement proper processing depending on the In-App purchase request/callback result.
+IAP SDK采用异步传送模式，先向IapPlugin instance发送请求，然后通过listener获得结果。
+根据应用内商品的购买请求和回应结果而需要的适当处理方法，应该由开发者自定义实现。
 
 <br>
 
-### IapPlugin Class 
+### 关于IapPlugin类的说明
 
-Requests can be made via this IapPlugin Class. The Class can have duplicate objects, and each object is set up with Development/Release.
-
->When it is finished, exit() method must be called. If requests are made to IapPlugin after the exit() method is called, runtime exception occurs. 
+该类可发送所要的请求。可以有多数对象，各对象都被设置Development/Release。
+>使用结束后，要呼叫exit()方法，以后向IapPlugin发送请求的话，会发生运行时异常（runtime Exception）。
 
 ```{java}
 
 /**
- * Create IapPlugin objects for requests 
+ * 创建为请求的 IapPlugin对象
  */
 IapPlugin getPlugin(Context context, String pluginmMode)
 
 ...
 
-// For debug
+// 调试用
 //mPlugin = IapPlugin.getPlugin(activity, IapPlugin.DEVELOPMENT_MODE);
 
-// For commercialize
+// 支付请求（建议）
 mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 ```
 
@@ -276,13 +270,13 @@ mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 ```{java}
 
 /**
- * Payment request (recommended)
+ * 支付请求（建议）
  */
 String sendPaymentRequest(IapPlugin.RequestCallback requestCallback, PaymentParams params)
 
 
 /**
- * Payment request
+ * 支付请求
  */
 Bundle sendPaymentRequest(String appId, String pId, String productName, String tId, String bpInfo, IapPlugin.RequestCallback requestCallback)
 ```
@@ -290,8 +284,8 @@ Bundle sendPaymentRequest(String appId, String pId, String productName, String t
 ```{java}
 
 /**
- * Check purchase history
- * Checking single and multi products is allowed
+ * 购买记录查询
+ * 可查询单项、多数、全部商品
  */
 String sendCommandPurchaseHistory(IapPlugin.RequestCallback requestCallback, ProcessType type, String appId, String... productIds)
 ```
@@ -299,7 +293,7 @@ String sendCommandPurchaseHistory(IapPlugin.RequestCallback requestCallback, Pro
 ```{java}
 
 /**
- * Get title/description
+ * 获取商品信息
  */
 String sendCommandProductInfo(IapPlugin.RequestCallback requestCallback, ProcessType type, String appId)
 ```
@@ -307,8 +301,8 @@ String sendCommandProductInfo(IapPlugin.RequestCallback requestCallback, Process
 ```{java}
 
 /**
- * Check purchase availability
- * Checking single and multi products is allowed
+ * 确认是否可购买
+ * 可查询单项、多数商品。
  */
 String sendCommandCheckPurchasability(IapPlugin.RequestCallback requestCallback, ProcessType type, String appId, String... productIds)
 ```
@@ -316,8 +310,8 @@ String sendCommandCheckPurchasability(IapPlugin.RequestCallback requestCallback,
 ```{java}
 
 /**
- * Change the status of purchased product
- * Request to cancel subscription and deduct the points of consumable products
+ * 变更已购买的商品状态
+ * 若是包月型商品，将取消服务，若是消耗性商品，则请求扣除积分等
  */
 String sendCommandChangeProductProperties(IapPlugin.RequestCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
 ```
@@ -325,7 +319,7 @@ String sendCommandChangeProductProperties(IapPlugin.RequestCallback requestCallb
 ```{java}
 
 /**
- * Function for e-receipt verification
+ * 为验证电子发票的函数
  */
 void sendReceiptVerificationRequest(String appId, String txId, String signData, ReceiptVerificationTask.RequestCallback callback)
 ```
@@ -333,15 +327,15 @@ void sendReceiptVerificationRequest(String appId, String txId, String signData, 
 ```{java}
 
 /**
- * Termination function
- * After that, send(request) is unavailable (IllegalStateException occurs)
+ * 结束函数
+ * 以后不可请求（发生 IllegalStateException ）
  */
 void exit()
 ```
 
 <br>
 
-### IapPlugin.RequestCallback Interface
+### IapPlugin.RequestCallback接口
 
 ```{java}
 
@@ -350,9 +344,9 @@ public interface RequestCallback {
     void onError(String reqid, String errcode, String errmsg);
 }
 ```
-Callback for requests (query/payment) must implement the corresponding interface.
+对请求（查询或支付）的回调应该是实现相应接口的。
 
-> The use of IapPlugin.AbsRequestCallback is recommended instead of the direct implementation of the interface.
+> 不建议自行实现接口，建议使用IapPlugin.AbsRequestCallback。
 
 <br>
 
