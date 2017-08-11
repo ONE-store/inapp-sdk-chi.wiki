@@ -1,84 +1,84 @@
-# Terminology
+# 术语介绍
 
-|Required Terminology|Description|
+|主要术语|说明|
 |:-----:|-----|
-|AID|AID stands for Application Identifier. It is a unique ID value issued for an App once the App is uploaded in ONE store developer center. |
-|PID|PID stands for Product Identifier. It is a unique ID value issued for an In-App product once the In-App product is added to and published for an uploaded App. |
-|MDN|MDN is the abbreviation for Mobile Device Number. It is mobile phone number.|
-|TID|TID should not be created by using the IAP API. But it should be generated within an App itself. Uniqueness must be ensured while the TIP API is used. |
-|TxID|TxID is an identifier created in the IAP and delivered with e-receipt|
+|AID|Application ID的简称，开发者在ONE商店开发者平台中注册应用后，ONE商店赋予应用的固有ID。 |
+|PID|Product ID的简称，若开发者新增应用中将销售的应用内商品，ONE商店赋予应用内商品的固有ID。 |
+|MDN|Mobile Device Number的简称，是指手机号码。|
+|TID|TID不是通过IAP API生成，要通过应用本身自行生成，若使用TID查询API，要保障唯一性。|
+|TxID|IAP生成，并与电子发票一起传送的标识符|
 
 
 <br>
 
-# Type of In-App Products
+# 应用内商品类型
 
-As for the types of In-App Products, you can publish Consumable/Non-Consumable In-App, Non-Renewable In-App, Trial Version In-App, etc. in ONE store developer center IAP. You are required to select the proper In-App product type, considering the characteristics of the service to be provided by an App in the planning stage. 
+开发者在ONE商店开发者平台IAP中可销售的应用内商品（In-app-product）分别有 单项商品、期间性商品、正版切换商品等。开发者在设计应用的阶段，需考虑应用的服务特征，选择符合特征的应用内商品类型。
 
-## Consumable/Non-Consumable In-App
-This In-App product is available after being purchased. It is divided into the two types of Non-consumable and Consumable based on whether the purchased product is permanently maintained or not.
+## 单项商品
+单项商品是购买后即可使用的商品，根据商品的永久性与否，分为永久性商品和消耗性商品。
 
-|Category |Description|
+|区分|说明|
 |------|------|
-|Non-consumable|Once purchased, the user can use this product permanently. This product cannot be purchased more than once using the same mobile device number (MDN)|
-|Consumable|This product provides information on how many times it can be used (or how many items can be deducted) <br> For instanace, items for an App, such as 100 Starts and 1000 Potions, are deducted when this product is used. <br> This product can be purchased more than once. Deduction method and management must be processed in the App or App Server. ONE store developer center IAP does not provide the relevant feature.|
+|永久性商品(Non-consumable)|用户购买一次就能永久使用. 以手机号码（MDN）为准加以管理，不可重复购买|
+|消耗性商品(Consumable)|用户需限量使用的商品 <br> 比如，星星100颗或药水1000瓶等，使用后应用自动扣除数量的商品类型 <br> 可以重复购买，扣除的方式与管理由应用或应用的服务器来自行处理，开发者平台IAP不提供相关功能|
 
 
-## Non-Renewable In-App
+## 期间性商品
 
-* Non-renewable In-App is available for a specified period of time after being purchased, and this product is categorized based on the period of use as seen below in the table.
-* All the non-renewable In-App products cannot be purchased more than once using the same mobile device number (MDN)
-* However, if the period of the purchased product expires, the corresponding product can be purchased again 
+* 期间性商品是指购买后在指定期间内可使用的商品，根据商品使用期间分为如下类型。
+* 通过对终端（MDN）进行管理，所有相应商品不可重复购买。
+* 通过对终端（MDN）进行管理，所有相应商品不可重复购买。
 
-|Category |Description|
+|区分|说明|
 |-------|-------|
-|one-day-pass |This product is available for 24 hours upon purchase|
-|one-week-pass|This product is available for 7 days (168 hours) upon purchase|
-|one-month-pass |This product is available for 30 days upon purchase|
-|auto-renewal-month |This product is automatically renewed on a monthly basis <br> Unless the user makes a request for withdrawal, this product is renewed on a monthly basis for one year.|
+|一日商品 |购买后商品的使用时间限于24小时|
+|一周商品|购买后商品的使用时间限于7天（168小时|
+|一月商品 |购买后商品的使用时间限于30天|
+|包月商品 |每月固定支付的商品 <br> 为期一年每月自动支付，限用户申请取消除外|
 
 
 
-## Trial Version In-App
+## 正版切换商品
 
-Once an In-App purchase is made in a Trial Version App which is distributed for free, the App is unlocked and converted to a paid version one. 
-> It is not recommended to use this legacy product type. 
+用户在免费发布的体验版应用中进行应用内支付时，可通过解除锁定功能切换为正版应用。
+> Legacy商品类型，不建议使用。
 
 <br>
 
-# IAP SDK Reference
+# IAP SDK引用
 
-The IAP SDK provides 7 Java classes(or interfaces). 
+IAP SDK共提供7个Java class（接口）。
 
-|Component |Description |Remarks|
+|组件|说明|备注|
 |-------|-------|-------|
-|IapPlugin |This is the default IAP Plugin class for interaction with IAP server |
-|IapPlugin.RequestCallback |This is the callback interface to receive request results |
-|IapPlugin.AbsRequestCallback |This is the callback abstract class to receive request results |New|
-|Response | This is the response data class |New|
-|ProcessType |This defines how to process request  |New|
-|ReceiptVerificationTask.RequestCallback |This is the callback interface to receive receipt verification results |New|
-|ReceiptVerificationTask.AbsRequestCallback |This is the callback abstract class to receive receipt verification results |New|
-|IapResponse |This is the response data interface |
+|IapPlugin |与IAP服务器互动的基础 IAP Plugin类 |
+|IapPlugin.RequestCallback |为接收请求结果的回调接口 |
+|IapPlugin.AbsRequestCallback |为接收请求结果的回调抽象类 |新增|
+|Response | 回应数据类 |新增|
+|ProcessType |请求处理方式的定义 |新增|
+|ReceiptVerificationTask.RequestCallback |接收发票验证结果的回调接口 |新增|
+|ReceiptVerificationTask.AbsRequestCallback |为接收发票验证接口的回调抽象类 |新增|
+|IapResponse |回应数据接口 |
 
-[Table] com.skplanet.dodo package
+[表] com.skplanet.dodo 包
 
 
 
-__Main Functions Are Described as Below :__
+__主要函数如下。__
 
 |column name|Description|
 |-----|-----|
-|Description |This describes a function|
-|Syntax|This is the function code signature |
-|Parameters|This describes the parameters used in the function|
-|Return|This is the return value on call
+|Description |函数说明|
+|Syntax|函数代码 Signature |
+|Parameters|函数里所使用的参数说明|
+|Return|呼叫时返回值
 
 <br>
 
-## IapPlugin Class
+## IapPlugin类
 
-### Default
+### 基础
 
 |Methods |Return |Note|
 |-------|-------|-------|
@@ -91,37 +91,38 @@ __Main Functions Are Described as Below :__
 
 - - - 
 
-**Description**
+**说明**
 
-This function creates and returns a new IapPlugin object to request payment or inquiry.
-On call, it must send a pluginmode string as a required parameter. If normal values are not passed, a commercial server (release) is set by default in the SDK.
+将生成并退回新 IapPlugin，以处理支付或查询请求。
+呼叫时，需以参数形式传递 pluginmode文字串。若该传递值有误，将会设定为商用服务器模式。
 
 
-> On each call, newly created objects are returned. Server settings vary depending on each object
 
-**Syntax**
+> 每当呼叫时，将退还新对象。根据每个对象的不同，服务器的设定也将不一致。
+
+**代码**
 
 ```java
 static final IapPlugin getPlugin(Context context, String pluginmMode)
 
 ```
 
-**Parameters**
+**参数**
 
 _context_
 
-- In the Android Contect, it is recommended to put Activity Context. 
+- Android Context：该context，建议设定安卓Activity context
 
 _pluginmode_
 
-- String:  string for commercial/development server configuration
+- string：商用、开发服务器设定用字符串
 
-- development : development server (IapPlugin.DEVELOPMENT_MODE)
-- release : commercial server (IapPlugin.RELEASE_MODE)
+- development : 开发服务器 (IapPlugin.DEVELOPMENT_MODE) 
+- release : 商用服务器 (IapPlugin.RELEASE_MODE)
 
 
-**Return**
-The IapPlugin instance is returned on success
+**返回**
+返回成功时， 返回IapPlugin实例
 
 
 - - - 
@@ -130,11 +131,11 @@ The IapPlugin instance is returned on success
 
 - - - 
 
-**Description**
+**说明**
 
-This function must be called if you have no longer access to the IapPlugin instance (ex. if the developer App is terminated). Call is recommended because the memory leak could occur if the call is not made.
+不再接入IapPlugin实例时（ex.开发者应用关闭时）应呼叫。未呼叫会产生存储漏洞，建议呼叫。
 
-**Syntax**
+**代码**
 
 ```java
 void exit()
@@ -143,18 +144,18 @@ void exit()
 
 <br>
 
-### How to Call Explicit
+### Explicit请求方式
 
->When the functions are called, requests are made by sending values to parameters. 
+>呼叫函数时，各种函数转换成参数进行请求。不得直接将“请求声明”改为String。
 
 |Methods|Return| Note
 |-----|-----|-----|
-|sendPaymentRequest |String |New |
-|sendCommandPurchaseHistory |String |New |
-|sendCommandProductInfo |String |New |
-|sendCommandCheckPurchasability |String |New |
-|sendCommandChangeProductProperties|String |New |
-|sendReceiptVerificationRequest|void |New |
+|sendPaymentRequest |String |新增|
+|sendCommandPurchaseHistory |String |新增|
+|sendCommandProductInfo |String |新增|
+|sendCommandCheckPurchasability |String |新增|
+|sendCommandChangeProductProperties|String |新增|
+|sendReceiptVerificationRequest|void |新增|
 
 - - - 
 
@@ -162,29 +163,29 @@ void exit()
 
 - - - 
 
-**Description**
+**说明**
 
-This function requests payment. PaymentParams values required on call are created using PaymentParams.Builder
+请求支付。呼叫时，使用PaymentParams.Builder创建所需的支付参数值 。
 
-**Syntax**
+**代码**
 
 ```java
 String sendPaymentRequest(RequestCallback requestCallback, PaymentParams params)
 
 ```
 
-**Parameters**
+**参数**
 
 _requestCallback_
 
-- Callback to receive the result of the payment request
+- 接收支付请求结果的回调
 
 _params_
 
-- The content of the payment request generated by PaymentParams.Builder
+- 以PaymentParams.Builder生成的支付请求内容
 
-**Return**
-Request identifier(RequestId) is returned on normal request.
+**返回**
+正常请求返回时，返回请求标识符（RequestId）
 
 
 - - - 
@@ -193,41 +194,41 @@ Request identifier(RequestId) is returned on normal request.
 
 - - - 
 
-**Description**
+**说明**
 
-This function make a request to ‘check purchase history’. It is available to check single, multi and all products.
+请求查询购买记录。可进行单一、多数、全部商品的查询。
 
-**Syntax**
+**代码**
 
 ```java
 String sendCommandPurchaseHistory(RequestCallback requestCallback, ProcessType type, String appId, String... productIds)
 
 ```
 
-**Parameters**
+**参数**
 
 _requestCallback_
 
-- Callback to receive the result of the checking request
+- 接收查询请求结果的Callback
 
 _type_
 
-- Decides if the request is processed either as Background only (without UI exposure) or as Foreground if needed (with UI exposure).
+- 需决定仅以Background（不显示UI）处理或根据所需以Foreground（显示UI）处理
 - ProcessType.BACKGROUND_ONLY
 - ProcessType.FOREGROUND_IF_NEEDED
 
 _appId_
 
-- The ID of the product (App) that you want to check
+- 要查询的商品ID
 
 _productIds_
 
-- The ID of the product (In-App) you want to check
-- It is available to enter multiple IDs of In-App products that you want to check
-- If you set “null”, you can check all products (In-App products)
+- 要查询的商品ID
+- 可以输入要查询的多个商品
+- 若输入null，可进行全部商品（应用内商品）的查询
 
-**Return**
-Request identifier(RequestId) is returned on normal request.
+**返回**
+正常请求返回时，返回请求标识符（RequestId）
 
 
 - - - 
@@ -236,35 +237,35 @@ Request identifier(RequestId) is returned on normal request.
 
 - - - 
 
-**Description**
+**说明**
 
-This function makes a request to ‘check the product information for the app.’
+请求查询应用（应用内商品）信息。
 
-**Syntax**
+**代码**
 
 ```java
 String sendCommandProductInfo(RequestCallback requestCallback, ProcessType type, String appId)
 
 ```
 
-**Parameters**
+**参数**
 
 _requestCallback_
 
-- Callback to receive the result of the checking request
+- 接收查询请求结果的Callback
 
 _type_
 
-- Decides if the request is processed either as Background only (without UI exposure) or as Foreground if needed(with UI exposure).
+- 需决定仅以Background（不显示UI）处理或根据所需以Foreground（显示UI）处理
 - ProcessType.BACKGROUND_ONLY
 - ProcessType.FOREGROUND_IF_NEEDED
 
 _appId_
 
-- The ID of the product (App) that you want to check
+- 要查询的商品（应用）ID
 
-**Return**
-Request identifier(RequestId) is returned on successful request
+**返回**
+正常请求返回时，返回请求标识符（RequestId）
 
 
 - - - 
@@ -273,40 +274,40 @@ Request identifier(RequestId) is returned on successful request
 
 - - - 
 
-**Description**
+**说明**
 
-This function makes a request to ‘check purchase availability’. It is available to check single, multi and all products
+请求查询是否可购买。可以进行单一、多数、全部商品的查询。
 
-**Syntax**
+**代码**
 
 ```java
 String sendCommandCheckPurchasability(RequestCallback requestCallback, ProcessType type, String appId, String... productIds)
 
 ```
 
-**Parameters**
+**参数**
 
 _requestCallback_
 
-- Callback to receive the result of the checking request
+- 接收查询请求结果的Callback
 
 _type_
 
-- Decides if the request is processed either as Background only (without UI exposure) or as Foreground if needed(with UI exposure).
+- 需决定仅以Background（不显示UI）处理或根据所需以Foreground（显示UI）处理
 - ProcessType.BACKGROUND_ONLY
 - ProcessType.FOREGROUND_IF_NEEDED
 
 _appId_
 
-- The ID of the product (App) that you want to check
+- 要查询的商品（应用）ID
 
 _productIds_
 
-- The ID of the product (In-App) you want to check 
-- It is available to enter multiple IDs of In-App products that you want to check (‘null’ is not available)
+- 要查询的应用内商品ID的商品ID
+- 可输入要查询的多个商品（不可输入null）
 
-**Return**
-Request-identifier(RequestId) is returned on successful request.
+**返回**
+正常请求返回时，返回请求标识符（RequestId）
 
 - - - 
 
@@ -314,46 +315,46 @@ Request-identifier(RequestId) is returned on successful request.
 
 - - - 
 
-**Description**
+**说明**
 
-This function makes a request to ‘change the status of purchased product’. For subscription, the withdrawal is requested. For consumable product, point subtraction is requested.
+请求变更已购买的商品状态。若是包月商品，需变更为解除，若是消耗性商品，需请求扣除积分
 
-**Syntax**
+**代码**
 
 ```java
 String sendCommandChnageProductProperties(RequestCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
 
 ```
 
-**Parameters**
+**参数**
 
 _requestCallback_
 
-- Callback to receive the result of the checking request
+- 接收查询请求结果的Callback
 
 _type_
 
-- Decides if the request is processed either as Background only (without UI exposure) or as Foreground if needed(with UI exposure).
+- 需决定仅以Background（不显示UI）处理或根据所需以Foreground（显示UI）处理
 - ProcessType.BACKGROUND_ONLY
 - ProcessType.FOREGROUND_IF_NEEDED
 
 _appId_
 
-- The ID of the product (App) whose status will be changed
+- 要变更状态的商品（应用）ID
 
 _action_
 
-- cancel_subscription : action to request the cancellation of the subscription (Action.cancel_subscription.action())
-- subtract_points : action to request the subtraction of available points (Action.subtract_points.action())
-- Null is not available
+- cancel_subscription : 请求取消包月支付(Action.cancel_subscription.action())
+- subtract_points : 请求扣除可用积分(Action.subtract_points.action())
+- 不可输入null
 
 _productIds_
 
-- The ID of the product (In-App) whose status you want to change.
-- It is available to enter multiple IDs of In-App products whose status that you want to change (null is not available).
+- 要变更状态的商品（应用）ID
+- 可输入多个要变更状态的商品（不可输入null）
 
-**Return**
-Request-identifier(RequestId) is returned on successful request.
+**返回**
+正常请求返回时，返回请求标识符（RequestId）
 
 
 - - - 
@@ -362,47 +363,47 @@ Request-identifier(RequestId) is returned on successful request.
 
 - - - 
 
-**Description**
+**说明**
 
-This function makes a request for ‘e-receipt verification’.
+请求验证电子发票。
 
-**Syntax**
+**代码**
 
 ```java
 void sendVerifyReceiptRequest(String appId, String txId, String signData, ReceiptVerificationTask.RequestCallback callback)
 
 ```
 
-**Parameters**
+**参数**
 
 _txId_
 
-- It is TxID which is received as a result of the purchase
+- 购买后接收的TxID
 
 _appId_
 
-- The ID of the product (App) which will be reviewed
+- 要验证的商品ID
 
 _signData_
 
-- It is the receipt which is received as a result of the purchase
+- 购买后接收的发票（receipt）
 
 _callback_
 
-- Callback to receive the result of the verification request
+- 接收验证请求结果的Callback 
 
 
 <br>
 
-### How to Request Implicit 
+### Implicit请求方式
 
-Unlike explicit call (Request Explicit), parameter values, which are required for payment requests, must be delivered in the JSON format. If not for backward compatibility, explicit call is recommended.
+直接以请求声明作成String进行请求。
 
 |Methods|Return| Note|
 |-----|-----|-----|
 |sendPaymentRequest |Bundle | |
-|sendCommandRequest |Bundle |(type)<br>request_product_info<br>request_purchase_history<br>check_purchasability<br>change_product_properties <br>|
-|sendCommandRequest |Bundle |New |
+|sendCommandRequest |Bundle |(种类)<br>request_product_info<br>request_purchase_history<br>check_purchasability<br>change_product_properties <br>|
+|sendCommandRequest |Bundle |新增|
 
 
 
@@ -413,88 +414,87 @@ Unlike explicit call (Request Explicit), parameter values, which are required fo
 
 - - - 
 
-**Description**
+**说明**
 
-This function requests payment, and is provided in the existing version for backward compatibility
+请求支付。这是已有版本所提供的服务，为了保障向后兼容提供。
 
 
-**Syntax**
+**代码**
 
 ```java
 Bundle sendPaymentRequest(String appId, String pId, String productName, String tId, String bpInfo, RequestCallback requestCallback)
 
 ```
 
-**Parameters**
+**参数**
 
 _appId, pId, productName, tId, bpInfo_
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |:-----:|:-----:|:-----:|:-----:|-----|-----|
-|appid|String|M|10|appid=`OA12345678`|This is the Application ID(AID) and has 10 alphanumeric characters, including English letters of O, A and numbers.| 
-|pId|String|M|10|product_id=`0000000011`|This is the Product ID (PID, In-App ID) and has 10- figure number.|
-|productName|String|O|50|product_name=custom in-app product name|This is the In-App product name|
-|tid|String|O|100|tid=`20150301_purchase_1110112`|This is the ID value generated by the developer|
-|bpInfo|String|O|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion`|This is the tag that the developer uses freely for campaign statistics, etc.|
+|appid|String|M|10|appid=`OA12345678`|应用ID（AID），包括英文OA在内的十位字数| 
+|pId|String|M|10|product_id=`0000000011`|应用内商品ID，十位数数字|
+|productName|String|O|50|开发商所生成的ID|
+|tid|String|O|100|tid=`20150301_purchase_1110112`|应用内商品名称|
+|bpInfo|String|O|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion`|T开发商为了促销等自由使用的Tag |
 
->* You are allowed to use up to 50 characters in Korean and 100 characters in English for product_name,
-   however, it is recommended to use 50 characters or less for the name.
+>* 拟定应用内商品名称时，建议韩文限50字以内，英文虽然可输入100字，但建议输入50字以内
 
->* You are not allowed to use double quotation for tid and product_name
->* You are not allowed to use spacing for tid
+>* 开发商生成的ID（TID）和应用内商品名称不准使用引用符号（“”，double quotation）
+>* TID不准有空格
 
 _requestCallback_
 
-- Callback to receive the result of the payment request
+- 接收支付请求结果的Callback
 
-**Return**
-Information, including request identifier (RequestId), is returned on successful request. (null is returned on failure)
+**返回**
+正常请求返回时，返回请求标识符（RequestId）（若失败返回null）
 
-***Extra Key in Bundle***
+***bundle的Extra Key***
 
- - req.id : request identifier
- - req.rescode : error code for request
- - req.resmsg : result message for request
+ - req.id : 请求标识符
+ - req.rescode : 请求的错误代码
+ - req.resmsg : 请求的结果信息
 
 
-##### Full Result Text Delivered via Callback
+##### 以回调传送的结果文本
 
-The IAP server creates and sends the result of the purchase request in the JSON-format response data. The type of response data for purchase processing is as follows:
+IAP服务器将请求购买的结果以JSON形式生成回应数据并传送。购买处理的返回数字形式如下：
 
-> For the result and error code, refer to **[IAP Reference Result Code](./IAP-Reference-Result-Code)**
+> 结果及错误码请 **[结果码引用](./IAP-Reference-Result-Code)**
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |:-----:|:-----:|:-----:|:-----:|-----|-----|
-|api_version|String|M|1|4|This is the IAP API version|
-|identifier|String|M|10|`1234567890`|This is the request identifier|
-|method|String|M|-|`purchase`|This is the request method.<br>The method for purchase request is always ‘ purchase’|
-|result|Object|M|-||This is the result object from the request method|
-|code|String|M|4|`1000`|This is the result code (refer to[IAP Reference Result Code](./IAP-Reference-Result-Code))|
-|message|String|M|-|The required parameters are insufficient.|This indicates message according to the result code|
-|txid|String|O|40|`TSTOREXXXX_20160515102510XXXXXXXXXXXXXXX`|This is the e-receipt ID|
-|receipt|String|O|Up to 5kbyte|-|This is the signing value for e-receipt and purchase validity |
-|count|Number|O|1|`1`|This is the number of normally purchased products|
-|tid|String|O|1024|`20150301_purchase_1110112`|This is the TID issued by the developer|
-|product|Array|O|||Product the information array|
-|id|String|O|10|`0000000011` |This is the In-App product ID|
-|name|String|O|200|`custom in-app product name`| This is the In-App product name |
-|kind|String|O|-|`consumable`<br /><br />- non-consumable<br />- consumable<br />- one-day-pass<br />- one-week-pass<br />- one-month-pass|This is the product type|
-|price|Number|O|6|`300000`|The In-App product price (up to KRW300,000)is required |
+|api_version|String|M|1|4|AP API版本|
+|identifier|String|M|10|`1234567890`|请求标识符|
+|method|String|M|-|`purchase`|请求方法对购买请求的方法始终是“purchase”|
+|result|Object|M|-||根据请求方法的返回Object|
+|code|String|M|4|`1000`|结果代码（请参考）[引用](./IAP-Reference-Result-Code))说明|
+|message|String|M|-|The required parameters are insufficient.|根据结果码的相应信息|
+|txid|String|O|40|`TSTOREXXXX_20160515102510XXXXXXXXXXXXXXX`|电子发票ID|
+|receipt|String|O|Up to 5kbyte|-|电子发票和购买有效性的鉴权值|
+|count|Number|O|1|`1`|购买成功的商品数量|
+|tid|String|O|1024|`20150301_purchase_1110112`|开发商发行的TID|
+|product|Array|O|||商品信息Array|
+|id|String|O|10|`0000000011` |应用内商品ID|
+|name|String|O|200|`custom in-app product name`| 应用内商品名称 |
+|kind|String|O|-|`consumable`<br /><br />- non-consumable<br />- consumable<br />- one-day-pass<br />- one-week-pass<br />- one-month-pass|商品类型|
+|price|Number|O|6|`300000`|应用内商品价格（最多三十万韩币） |
 
-> In-App product name returns the value, which is passed at the time of request (if no value is returned, the name 
-> registered in the developer center is used). bp_info is not returned in the JSON response.
+> 应用内商品名称需在 请求时返回所传递的值（如果没有请使用开发商平台的注册名称）
+> bp_info 无法通过json回应返回。 
 > 
 
->**[Sample TxID for Each Mobile Operator]**
+>**[各通信公司的TXID实例]**
 >
-|Mobile Operator|Form|Remarks|
+|区分|样本|备注|
 |:-----:|-----|-----|
-|SKT|TSTOREXXXX_20150515102510XXXXXXXXXXXXXXX|TSTORE+ a four-figure identifier|
-|KT|KTXXXXXXXX_20150515102510XXXXXXXXXXXXXXX|KT+ an eight-figure identifier|
-|LG|LGXXXXXXXX_20150515102510XXXXXXXXXXXXXXX|LG+ an eight- figure identifier|
+|SKT|TSTOREXXXX_20150515102510XXXXXXXXXXXXXXX|TSTORE+4位标识符|
+|KT|KTXXXXXXXX_20150515102510XXXXXXXXXXXXXXX|KT+8位标识符|
+|LG|LGXXXXXXXX_20150515102510XXXXXXXXXXXXXXX|LG+8位标识符|
 
 
-##### Example(full result text)
+##### Example(结果全文)
 ```json
 {
 	"api_version" : "(api version)", 
@@ -518,77 +518,77 @@ The IAP server creates and sends the result of the purchase request in the JSON-
 
 - - - 
 
-**Description**
+**说明**
 
-This function performs multiple inquiries (requests).
+进行多个查询（请求）业务。
 
- - Checks purchase history
- - Fetches product information (Get title/description)
- - Checks purchase availability
- - Requests the change of the status of purchased product
+ - 查询购买记录
+ - 获取商品信息
+ - 确认是否可购买
+ - 请求变更已购买商品的状态
 
 
-**Syntax**
+**代码**
 
 ```java
 Bundle sendCommandRequest(String param, RequestCallback requestCallback)
 
 ```
 
-**Parameters**
+**代码**
 
 _param_ 
 
-- String value in the JSON format containing required parameters
+- 为查询的JSON格式请求文本
 
 _requestCallback_ 
 
-- Callback to receive the result of the payment request
+- 接收支付请求结果的回调
 
 **Return**
-Information, including request identifier (RequestId), is returned on normal request. (null is returned on failure)
+正常请求返回时，返回请求标识符（RequestId）（若失败返回null）
 
 ***Extra Key in Bundle***
 
- - req.id : request identifier
- - req.rescode : error code for request
- - req.resmsg : result message for request
+ - req.id : 请求标识符
+ - req.rescode : 请求的错误代码
+ - req.resmsg : 请求的结果信息
 
 
-##### Additional descrition of param (json)
+##### 对param的附加说明（JSON）
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |:-----:|:-----:|:-----:|-----|-----|-----|
-|method |String |M|-|`request_purchase_history`|This is the defined function (method) name|
-|param 	|Object |M|-||method to request parameter information|
-|appid|String|M|10|`"appid" : "OA12345678",`|This is the Application ID(AID)|
-|product_id|Array|O|-|`"product_id" : ["0000000020", "0000000021"] }`| This is the In-App product ID. The registration of multiple IDs is available with Array|
-|action|String|O|-|`cancel_subscription` OR `subtract_points`|This is the sub-action of the change_product_properties method|
-|filter|Object|O|-|-|This is the filter settings(type, kind and date) on the results |
+|method |String |M|-|`request_purchase_history`|所定义的方法名称|
+|param 	|Object |M|-||方法所需的参数信息|
+|appid|String|M|10|`"appid" : "OA12345678",`|应用ID（AID）|
+|product_id|Array|O|-|`"product_id" : ["0000000020", "0000000021"] }`| 应用内商品ID，用Array可以注册多数商品|
+|action|String|O|-|`cancel_subscription` OR `subtract_points`|方法的次动作|
+|filter|Object|O|-|-|设置各结果的filter(类型、种类、日期）|
 
-**Method Type**
+**方法种类**
 
 |Method|Description|Req Parameters|
 |-----|-----|-----|
-|request_product_info 	|This checks the information of all In-App products uploaded with the AID|appid|
-|request_purchase_history 	|This checks purchase history(single, multi and all products)|appid, product_id|
-|check_purchasability 	|This checks purchase availability|appid, product_id |
-|change_product_properties 	|This requests the change of the status of purchased product|appid, product_id, **action**|
+|request_product_info 	|查询AID中注册的所有应用内商品信息|appid|
+|request_purchase_history 	|查询购买记录（单项、多数、全部）|appid, product_id|
+|check_purchasability 	|查询可购买的商品|appid, product_id |
+|change_product_properties 	|请求变更已购买商品的状态|appid, product_id, **action**|
 
-> * action: cancel_subscription / action to request the cancellation of the subscription
-* action: subtract_points/ action to request the subtraction of available points
+> * action: cancel_subscription 请求取消包月商品
+* action: subtract_points 请求扣除可用的积分 
 
 
-> **Method for Backward Compatibility**
+> **向后兼容方法**
 > 
-> The following methods were used in previous version of the IAP, and are not recommended for use
+> 如下方法是旧版IAP所使用的规格，不建议使用
 > 
 > |Method|Description|Req Parameters|
 |-----|-----|-----|
-|auth_item|This makes a request to check purchased single/multi products|appid, product_id|
-|whole_auth_item |This makes a request to check purchased all products	|appid|
-|monthly_withdraw |This makes a request to withdraw from monthly auto renewable subscription |appid, product_id|
-|item_use |This makes a request to subtract points from consumable products|appid, product_id|
+|auth_item|请求查询已购买的单一或多数商品|appid, product_id|
+|whole_auth_item |请求查询已购买的全部商品	|appid|
+|monthly_withdraw |请求取消包月商品 |appid, product_id|
+|item_use |请求扣除消耗性商品的积分|appid, product_id|
 
 
 ##### Example(param)
@@ -606,47 +606,47 @@ Information, including request identifier (RequestId), is returned on normal req
 
 ##### response  (json)
 
-> For the result and error code, refer to **[IAP Reference Result Code ](./IAP-Reference-Result-Code).**
+> 结果及错误码请见。**[结果码引用](./IAP-Reference-Result-Code).**
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |-----|-----|-----|-----|-----|-----|
-|api_version |String |M|1|`4`|This is the IAP API version|
-|identifier|String|M|10|`1234567890`|This is the request identifier|
-|method|String|M|-|`request_product_info`|This is the request method|
-|result|Object|M|-||Thi is the result object generated by the request methodt|
-|code|String|M|4|`0000`|This is the result code|
-|message|String|M|-|This is the message generated by the result code|
-|count|Number|O|1|`3`|This is the number of successfully checked products|
-|product|Array|O|||This is the product information array|
-|appid|String|O|10|`OA00012345`|This is the AID|
-|id|String|M|10|`0000000020` |This is the In-App product ID|
-|name|String|O|200|`custom product name` |This is the In-App product name|
-|type|String|O|-|consumable/non-consumablein-app <br> non-renewable in-app<br>trial version in-app<br>auto-renewal-month|This is the product type|
-|kind|String|O|-|non-consumable<br />consumable<br />one-day-pass<br />one-week-pass<br />one-month-pass|This is the product kind|
-|validity|Number|O|-|non-consumable: 1 (valid)<br>subscription: 7 (7days remaining)<br>monthly auto renewable subscription: 365 (1 year remaining) |This indicates the validity of non-consumable products, or the number of remaining days available for subscription|
-|price|Number|O|6|`300000`|This is the product price (up to KRW300,000)|
-|startDate|String|O|14|`20160714104950`<br />(Format: YYYYMMDDhhmmss)|This is the product purchase date |
-|endDate|String|O|14|`20170714104950`|This is the product termination date(indicates the expiry date of subscription)|
-|purchasability|Boolean|O|-|`true` / `false`|This is the purchase availability |
-|status|Object|O|-|Specific method reponses must be included in the Status field |request_purchase_history<br />change_product_properties<br /><br />- - - <br />auth_item<br />item_use<br />monthly_withdraw
-|code|String|M|4|`PH00`|This is the (Hex)result code|
-|message|String|M|-|The item is successfully checked.|This is the result message |
+|api_version |String |M|1|`4`|IAP API版本|
+|identifier|String|M|10|`1234567890`|请求标识符|
+|method|String|M|-|`request_product_info`|请求方法|
+|result|Object|M|-||根据请求方法结果对象|
+|code|String|M|4|`0000`|结果代码|
+|message|String|M|-|道具查询成功。|根据结果码的信息|
+|count|Number|O|1|`3`|查询成功的商品数|
+|product|Array|O|||商品信息Array|
+|appid|String|O|10|`OA00012345`|AID|
+|id|String|M|10|`0000000020` |应用内商品ID|
+|name|String|O|200|`用户商品名称` |应用内商品名称|
+|type|String|O|-|one-time: 单项商品 <br> subscription:期间性商品<br>entitlement: 正版切换商品<br>auto-renewal-month: 包月性商品|商品类型|
+|kind|String|O|-|non-consumable: 永久性商品<br />consumable: 消耗性商品<br />one-day-pass: 一日商品<br /one-week-pass: 一周商品<br /one-month-pass: 一月商品|商品种类|
+|validity|Number|O|-|永久性商品：1（有效）<br>期间性商品：7（剩余7天） <br>包月性商品：365（剩余1年） |永久性商品的有效性或者期间性商品的剩余日数|
+|price|Number|O|6|`300000`|商品价格（最多30万韩币）|
+|startDate|String|O|14|`20160714104950`<br />(Format: YYYYMMDDhhmmss)|商品购买日 |
+|endDate|String|O|14|`20170714104950`|商品到期日（期间性或包月性商品的到期日）|
+|purchasability|Boolean|O|-|`true` / `false`|商品是否可购买|
+|status|Object|O|-|若是特定方法的回应，必须包含 status领域|request_purchase_history<br />change_product_properties<br /><br />- - - <br />auth_item<br />item_use<br />monthly_withdraw
+|code|String|M|4|`PH00`|(Hex) 结果码|
+|message|String|M|-|道具认证成功|结果信息 |
 
 
 
-> **Notice**
+> **注意事项**
 > 
-- The type of [auto-renewal-month] should not be used based on the available days. Instead, it should be used based on endDate (product termination date) after being confirmed in the App.
-- status must return the result code and message only if the method respose is:
+- 若是包月性商品[auto-renewal-month]，不可按照可使用的日数来操作，应该以endDate（到期）为准先在应用中确认后操作。
+- Status仅可在以下方法回应时才会一定返回结果代码与信息
 	- request_purchase_history
-	- change_product_properties<br /><br />
+	- change_product_properties
 	- auth_item
 	- item_use
 	- monthly_withdraw
 
-##### Example(full result text)
+##### Example(结果全文)
 
-**Default Response Data Format**
+**回应数据基本形式**
 
 ```json
 {
@@ -661,10 +661,8 @@ Information, including request identifier (RequestId), is returned on normal req
 
 ```
 
-**Response Data Format of Query (command) for Checking***
-In case command for checking is requested, product field is included in the result field of the response data. Field information included in the product field varies depending on each method.
 
-*Query (command) for Checking indidates the method requests defined in '(2)sendCommandRequest' (method types: request_product_info, request_purchase_history, check_purchasability, change_product_properties).
+*如果是用户所提出的查询性qurey的回应数据格式的请求，那么回应数据 result内将包含 product领域，并且其功能将根据各个不同的方法而相异。
 
 ```json
 {
@@ -687,99 +685,99 @@ In case command for checking is requested, product field is included in the resu
 
 - - - 
 
-> This function is the same as mentioned above, and decides whether Foreground is allowed or not. 
+> 与上述功能相同，可选择是否允许Foreground
 
-**Description**
+**说明**
 
-This function performs multiple inquiries (requests).
+可进行各种查询（请求）业务。
 
- - Checks purchase history 
- - Fetches product information (Get title/description)
- - Checks purchase availability
- - Requests the change of the status of purchased product
+ - 查询购买记录
+ - 获取商品信息
+ - 确认是否可购买
+ - 请求变更已购买商品的状态
 
 
-**Syntax**
+**代码**
 
 ```java
 Bundle sendCommandRequest(String param, RequestCallback requestCallback, ProcessType type)
 
 ```
 
-**Parameters**
+**参数**
 
 _param_ 
 
-- String value in the JSON format containing required parameters
+- 为查询的JSON格式请求全文
 
 _requestCallback_ 
 
-- Callback to receive the result of the payment request
+- 接收支付请求结果的Callback
 
 _type_
 
-- Decides if the request is processed either as Background only (without UI exposure) or as Foreground if needed(with UI exposure).
+- 需决定仅以Background（不显示UI）处理或根据所需以Foreground（显示UI）处理
 - ProcessType.BACKGROUND_ONLY
 - ProcessType.FOREGROUND_IF_NEEDED
 
 
 **Return**
-Information, including request identifier (RequestId), is returned on successful request. (null is returned on failure)
+正常请求返回时，返回请求标识符（RequestId）（若失败返回null）
 
 - - - 
 
 <br>
 
-## IapPlugin.AbsRequestCallback Class
+## IapPlugin.AbsRequestCallback类
 
-This is the abstract class to receive response results. Upon request, you are required to implement this class, create objects and send parameters.
+为接收请求结果的抽象类（abstract class）。先实现该抽象类，生成对象后，请求时作为参数传递。
 
 ```{java}
 
 private IapPlugin.AbsRequestCallback mAbsRequestCallback = new IapPlugin.AbsRequestCallback() {
         @Override
         protected void onResponse(Response response) {
-            // Receive normal responses
+            // 成功接收回应
         }
 
         @Override
         public void onError(String reqid, String errcode, String errmsg) {
-            // Error occurs
+            // 出现错误
         }
     };
 ```
 
-AbsRequestCallback provides methods as follows:
+AbsRequestCallback提供以下方法。
 
 |Methods|Description|
 |:------:|:------:|
-|onError|This callback function is called when request processing failed.|
-|onResponse|This callback function is called when request processing succeeded.|
+|onError|处理请求失败时调用的回调函数|
+|onResponse|请求处理成功后，接到回应时调用的回调函数|
 
 
 ### onError
 
 - - - 
 
-**Description**
+**说明**
 
-This callback function is called when request processing failed.
+处理请求失败时调用的回调函数
 
-> For the onError error code and message definition, refer **[IAP Reference Result Code.](./IAP-Reference-Result-Code)**
+> onError错误代码和错误信息请见 **[结果码引用](./IAP-Reference-Result-Code)**资料。
 
 
-**Syntax**
+**代码**
 
 ```java
 void onError(String reqid, String errcode, String errmsg)
 
 ```
 
-**Parameters**
+**参数**
 
-- reqid: request ID
-- errcode: error code
-- errmsg: error message
+- reqid 请求ID
+- errcode 错误代码e
+- errmsg 错误信息
 
 
 
@@ -789,12 +787,12 @@ void onError(String reqid, String errcode, String errmsg)
 
 - - - 
 
-**Description**
+**说明**
 
- This callback function is called when request processing succeeded.
+ 请求处理成功后，接到回应时调用的回调函数
  
 
-**Syntax**
+**代码**
 
 ```java
 void onResponse(Response response)
