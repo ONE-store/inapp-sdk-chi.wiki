@@ -5,6 +5,6 @@
   * [IAP开发_游戏引擎（Unity）开发指南](./IAP-Game-Unity-Developer-Guide)
   * [IAP开发_游戏引擎（UE4）开发指南](./IAP-Game-Unreal-Developer-Guide)
   * [IAP开发_SDK引用](./IAP-SDK-Reference)
-  * [IAP Reference Server API](./IAP-Reference-Server-API)
+  * [IAP开发_服务器API引用](./IAP-Reference-Server-API)
   * [IAP Reference Result Code](./IAP-Reference-Result-Code)
   * [IAP Sample Specification](./IAP-Sample-Specification)
