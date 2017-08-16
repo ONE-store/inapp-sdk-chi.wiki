@@ -1,163 +1,163 @@
-# Server API 
-ONE store provides two types of the server API to allow you to check if the user has legitimately purchased the items.
+# 服务器API
+ONE商店提供两种服务器API，以查询用户是否通过正当程序购买道具。
 
 
-### TID Purchase History API
+### TID购买记录查询用API
 
-This API intends to check the In-App purchase history of the user by using the TID issued at the time of purchase request by the developer.
+用户在请求购买时，使用开发商发行的TID，查询应用内商品购买记录。
 
-### e-Receipt Verification API
+### 电子发票验证用API
 
-This API allows you to verity if TxID and receipt is issued in the IAP server via the verification server and to identify if the purchase history exists by using the TxID and receipt issued at the time of purchase completion by ONE store. 
-(This feature is provided in the SDK, however a serer-to-server call is recommended if there is a separate developer server.)
-
+用户在完成购买时，利用ONE商店发行的TXID和发票，通过服务器来验证是否是IAP服务器发行的真实凭据，同时确认是否有购买记录。（虽然SDK也提供该功能，但如果开发商有自己的服务器，建议采用服务器间交互（Server to Server）方式。）
 
 
-## TID Purchase History API
+## TID购买记录查询用API
 
-This API checks the purchase history by using as a key the TID, which is generated at the time of purchase request (sendPaymentRequest) and sent by the developer.
+出现购买请求时，以开发商生成后传递的TID作为Key值，查询购买记录。
 
-### API Conntection Flow
+### API交互流程
 
 ![alt text](https://github.com/ONE-store/inapp-sdk/wiki/images/img_tid_api_flow.png)
 
 
-> **Notice** 
+> **注意事项** 
 > 
-* It is recommended to use the e-receipt verification API if the App server is not run.
-* The developer is required to manage the TID value as a unique value.
-* In case the purchase requests are made using a duplicate TID, the TID is assigned to the latest purchase request and it is not available to check the previous purchase history.
+* 如果不运作应用服务器，建议使用电子发票验证用API。
+* 开发商需将TID作为唯一值加以管理。
+* 如果使用重复TID请求购买时，系统将最后一次请求作为正式请求，赋予TID，不可查询之前购买的记录。
 
 <br>
 
-### TID Purchase History Inquiry Request
+### TID购买记录查询请求
 
-**Request URI**
+**请求URI**
 
-|Type|URI|
+|区分|URI|
 |-----|-----|
-|For ‘Commercialize’|http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action|
-|For ‘Develop’|http://iapdev.tstore.co.kr:8082/billIntf/billinglog/billloginquiry.action|
+|商用|http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action|
+|开发|http://iapdev.tstore.co.kr:8082/billIntf/billinglog/billloginquiry.action|
 
 
 **Reference**
 
 |Parameter|Limit |sample|Description|	
 |:-----:|:-----:|-----|-----|
-|DATE|8|20161130|This is the product purchase date |
-|APPID|10|OA00012345|This is the Application ID|
-|TIDCNT|2|20|This indicates the number of TIDs used for checking payment information. Up to 20 inquiries can be checked|
-|TID|100|`TIDCNT=2&TID=12313|12324`|This is the payment ID issued by the developer|
+|DATE|8|20161130|商品购买日 |
+|APPID|10|OA00012345|应用ID|
+|TIDCNT|2|20|最多可查询20项为确认支付信息的TID数量|
+|TID|100|`TIDCNT=2&TID=12313|12324`|开发商发行的支付ID|
 
-> Up to 20 TIDs can be requested according to the number of `TIDCNT`, and the TIDs are differentiated using ‘`|`’.
+> 根据TIDCNT的数量，可最多请求20个TID，并以‘l’区分。
 
 **Sample**
 
-- **Example: request to IAP Server for development**
+- **Example: 向开发用 IAP Server请求**
 
 ```http
 http://iapdev.tstore.co.kr:8082/billIntf/billinglog/billloginquiry.action?DATE=20160715&APPID=OA00027256&TIDCNT=2&TID=12313|12324
 ```
 
-- **Example: request to IAP Server for commercial use**
+- **Example: 向商用IAP Server请求**
 
 ```http
 http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=20160715&APPID=OA00027256&TIDCNT=2&TID=12313|12324
 ```
 
-### TID Purchase History Inquiry Response
+### TID购买记录查询回应
 
-**Reference** 
+**Reference（引用）** 
 
 |Parameter|Limit|sample|Description|	
 |:-----:|:-----:|-----|-----|
-|type||`BillingLog`|This is fixed to `BillingLog` value|
-|result|-||This is the tag for the payment information group|
-|status|4|`<status>0</status>`|This is the code for the payment information inquiry result|
-|detail|4|`<detail>0000</detail>`|This is the detailed code for the payment information inquiry result|
-|message|-|`<message>It is successfully checked.</message>`|This is the message of the payment information inquiry result|
-|appid|10|`<appid>OA00027256</appid>`|This is the AID	|
-|count|2|`<count>20</count>`|This is the number of confirmed payment information	|
-|billing_log|-|`<billing_log>`<br>`<item>... </item>`<br/> `</billing_log>`|This is the collection of individual payment history information confirmed in the IAP Server. Multiple <Item>elements are included|
-|Item|-|`<item>`<br>`  <tid>...</tid> `<br>`  <product_id>...</product_id>`<br>`</item>`|This is the individual payment item provided as Billing log. The following sub-elements are included to describe the detailed payment history|
-|tid|100|`<tid>201012226_01047637315_00000239</tid>`|This is the TID|
-|product_id| 10|`<product_id>0000044056</product_id>`|This is the In-App product ID|
-|log_time|10 |`<log_time>20101227103643</log_time>`|This is the time of product purchase |
-|charging_id|11|`<charging_id>11111111111</charging_id >`|This is the payment success code (fixed value)|
-|charge_amount|7|`<charge_amount>300000</charge_amount>`|This is the price of product|
-|detail_pname |100|`<detail_pname>product name</detail_pname>`|This value is returned when a detailed product name (product_name) is entered at the time of purchase request. If no value is selected and entered, ‘X’ is set by default|
-|bp_info|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion` |This is the information for the developer’s Application server to confirm|
-|tcash_flag|1|`<tcash_flag>N</tcash_flag>`|This is the T-store Cash availability
+|type||`BillingLog`|Reference（引用）|
+|result|-||支付信息集合标签（Tag）|
+|status|4|`<status>0</status>`|支付信息查询结果代码|
+|detail|4|`<detail>0000</detail>`|支付信息查询结果详细内容代码|
+|message|-|`<message>It is successfully checked.</message>`|支付信息查询结果信息|
+|appid|10|`<appid>OA00027256</appid>`|AID	|
+|count|2|`<count>20</count>`|已确认的支付信息数量|
+|billing_log|-|在IAP服务器确认的各别支付记录信息的集合，还包含多数<Item>element|
+|Item|-|以Billing log提供的各别支付项，为说明支付详细内容，包含下端元素（element）|
+|tid|100|`<tid>201012226_01047637315_00000239</tid>`|TID|
+|product_id| 10|`<product_id>0000044056</product_id>`|应用内商品ID|
+|log_time|10 |`<log_time>20101227103643</log_time>`|商品购买时间 |
+|charging_id|11|`<charging_id>11111111111</charging_id >`|支付成功代码（固定值）|
+|charge_amount|7|`<charge_amount>300000</charge_amount>`|商品金额|
+|detail_pname |100|`<detail_pname>product name</detail_pname>`|在请求购买阶段，输入所需的商品名称时的返回值，如果无输入值，将设定为“X”|
+|bp_info|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion` |开发商应用服务器要确认的信息|
+|tcash_flag|1|`<tcash_flag>N</tcash_flag>`|T商店币使用与否|
 
 **Status**
 
 |Code|Description|
 |:-----:|-----|
-|0|Success|
-|9|‘No inquiry result’ or ‘Error in parameter and system’ |
+|0|成功|
+|9|无查询结果或参数及系统错误 |
 
 **Detail**
 
 |Code|Description|
 |:-----:|-----|
-|0000|Success|
-|1000|Error in required parameters|
-|2000|Undefined request|
-|3000|Error in the number of requests|
-|9100|No payment information inquiry result|
-|9200|Exceeds the maximum number of requests (20)|
-|9999|Sytem error|
+|0000|成功|
+|1000|必选参数错误|
+|2000|无定义的请求|
+|3000|请求数量错误|
+|9100|无支付信息查询结果|
+|9200|请求数量超出范围（20）|
+|9999|系统错误|
 
 <br>
 
-## e-Receipt Verification API
+## 电子发票验证用API
 
-This API can verify an e-receipt whichi is issued after an In-App product is purchased. It can send a request to and receive a response from the App2Server through the SDK. When it comes to the e-receipt verification, you are allowed only to **check the verification histoy within 10 minutes after the completion of purchase.** Currently, **only a single inquiry is available.** 
+当完成应用内商品的购买时，可通过该API验证发行的电子发票的真伪，并通过SDK向App2Server进行请求或接受回应。电子发票的验证仅限于购买后的10分钟以内操作，就目前而言只能进行单一查询。
 
-###API Conntection Flow
+### API交互流程
 
-**Built-in Model**
+**内建模型 (Built-in Model)**
 
-As for the Built-in Model that works without connecting to the server, you receive a notification of payment completion via the IAP library within the App. You can confirm if the payment of the corresponding product is successfully completed in the IAP server through the following connection flow before issuing items (including granding permission).
+内建模型在没有服务器的情况下启动，移动应用通过IAP Library接收支付成功通知。如下图流程，移动应用在处理道具发放（权限赋予等）之前，通过实际IAP服务器，可确认相应商品支付成功与否。
 
 
 ![alt text](https://github.com/ONE-store/inapp-sdk/wiki/images/img_txid_builtin_api_flow.png)
 
-> Line: required
+> 实线：必要
 
-> Dotted line: optional
+> 虚线：选项
 
 
-**Server to Server**
+**服务器间交互模型（Server to Server）**
 
-For the product connected to the server, the server-to-server feature is provided to request the verification of the e-receipt, which is issued through connecting with the IAP server in the App server. The following scenario is an example, and the feature can be properly implemented depending on the App service scenario.
+服务器间交互型商品是通过应用服务器与IAP服务器交互，请求所发行的电子发票验证的。下图流程是个例子，可根据各应用服务方案，适当运作。
+ 
+
 
 ![alt text](https://github.com/ONE-store/inapp-sdk/wiki/images/img_txid_stos_api_flow.png)
 
-> Line: required
+> 实线：必要
 
-> Dotted line: optional
+> 虚线：选项
 
 <br>
 
-### e-Receipt Verification Request
+### 验证电子发票的请求
 
-The request data has the JSON format, and detailed specifications are as follows:
+请求数据格式为“JSON”，详细格式如下。
 
-**Request URI**
+**请求URI**
 
-|Type|URI|
+|区分|URI|
 |-----|-----|
-|For ‘Commercialize’|https://iap.tstore.co.kr/digitalsignconfirm.iap|
-|For ‘Develop’|https://iapdev.tstore.co.kr/digitalsignconfirm.iap|
+|商用|https://iap.tstore.co.kr/digitalsignconfirm.iap|
+|开发|https://iapdev.tstore.co.kr/digitalsignconfirm.iap|
 
 **Reference**
 
 |Parameter|Type|Mandatory|Limit|sample|Description|	
 |:-----:|:-----:|:-----:|-----|-----|-----|
-|txid|String|M|40|`TSTOREXXXX_20150515102510XXXXXXXXXXXXXXX` |This is the receipt number|
-|appid|String|M|10|`OA00012345`|This is the AID|
-|signdata|String|M|~5kb|-|This is the e-Receipt data|
+|txid|String|M|40|`TSTOREXXXX_20150515102510XXXXXXXXXXXXXXX` |发票编号|
+|appid|String|M|10|`OA00012345`|AID|
+|signdata|String|M|~5kb|-|电子发票数据|
 
 **Sample**
 
@@ -170,31 +170,31 @@ The request data has the JSON format, and detailed specifications are as follows
 ```
 <br>
 
-### e-Receipt Verification Response
+### 电子发票验证的回应
 
-The IAP server verifies the e-receipt included in the request protocol, converts result values into the JSON data and passes the JSON data to those who made the verification request.
+IAP服务器对请求协议所包含的电子发票进行验证后，将结果值生成为JSON数据，并传递给请求者。
 
 **Reference**
 
 |Parameter|Type|Mandatory|Limit|sample|Description|	
 |:-----:|:-----:|:-----:|:-----:|-----|-----|
-|status|Number|M|1|`0`|This is the return code for verification result|
+|status|Number|M|1|`0`|验证结果返回码|
 |detail|String|M|4|`0000`|This is the detailed code for verification result|
-|message|String|M|-|`Successfully verified`| This is the message of verification result|
-|count|Number|O|1|1| This is the number of checked products. Currently the products can be checked one-by-one.| 
-|product|Array|O|-|-| This is the purchased product information(if successful,require)|
+|message|String|M|-|验证成功`|验证结果详细内容代码|
+|count|Number|O|1|1| 查询商品数，就目前而言仅可查询一项| 
+|product|Array|O|-|-| 已购买的商品信息（成功时，必要）|
 
 **Product**
 
 |Parameter|Type|Mandatory|Limit|sample|Description|	
 |:-----:|:-----:|:-----:|:-----:|-----|-----|
-|log_time|String|M|14|`20160321154451` 	|This is the purchase history time (YYYYMMDDHHMMSS)|
-|appid|String|M|10|`OA00012345` |This is the AID|
-|product_id|String|M|10|`0000044056` |This is the In-App product ID|
-|charge_amount|Number|M|6|`300000`|This is the purchase product price|
-|tid|String|O|100|`201012226_01047637315_00000239` |This is the TID issued at the time of purchase request by the developer.|
-|detail_pname|String|O|100|`custom product name`|This value is returned when a detailed product name (product_name) is entered at the time of purchase request.If no value is selected and entered, ‘X’ is set by default.|
-|bp_info|String|O|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion` |This is the information for the developer’s Application server to confirm|
+|log_time|String|M|14|`20160321154451` 	|购买记录时间 (YYYYMMDDHHMMSS)|
+|appid|String|M|10|`OA00012345` |AID|
+|product_id|String|M|10|`0000044056` |应用内商品ID|
+|charge_amount|Number|M|6|`300000`|购买商品金额|
+|tid|String|O|100|`201012226_01047637315_00000239` |请求购买时，开发商所发行的TID|
+|detail_pname|String|O|100|用户商品名称|在请求购买阶段，输入所需的商品名称时返回值，如果无输入值将设定为“X””|
+|bp_info|String|O|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion` |开发商应用服务器要确认的信息|
 
 
 
@@ -202,18 +202,18 @@ The IAP server verifies the e-receipt included in the request protocol, converts
 
 |Code|Description|
 |:-----:|-----|
-|0|Success|
-|9|‘No inquiry result’ or ‘Error in parameter and system’|
+|0|成功|
+|9|无查询结构或参数及系统错误|
 
 **Detail**
 
 |Code|Description|Note|
 |:-----:|-----|-----|
-|0000|Success||
-|1000|The required parameters are insufficient.|This code is generated when TXID, APPID and signdata parameters are insufficient at the request of inquiry|
-|9100|No payment information inquiry result|If there is no purchase history using signdata|
-|9113|Error in verification of e-receipt data validation ||
-|9999|System error|If a system error is caused by an internal error in the IAP, you need to contact the developer center|
+|0000|成功||
+|1000|必选参数不足|请求查询时，TXID、APPID、signdata中参数不足而发生的代码|
+|9100|无支付信息查询结果|无利用signdata购买的记录|
+|9113|电子发票数据有效性验证错误 ||
+|9999|系统错误|系统错误是IAP内部的错误，如果发生该错误，有必要与开发者平台联系|
 
 **Sample**
 
@@ -221,7 +221,7 @@ The IAP server verifies the e-receipt included in the request protocol, converts
 {
 	"status" : 0,
 	"detail" : "0000",
-	"message" : "successful verification completed", 
+	"message" : "正常验证成功 ", 
 	"count" : 1,
 	"product" : [{
 		"log_time" : "20120321154451", 
@@ -229,17 +229,17 @@ The IAP server verifies the e-receipt included in the request protocol, converts
 		"product_id" : "0900012345", 
 		"charge_amount" : 1000,
 		"tid" : "201012226_01047637315_00000239",
-		"detail_pname" : "custom product name ",
+		"detail_pname" : "用户商品名称",
 		"bp_info" : "X"}]
 }
 
 ```
 
-**Notice**
+**注意事项**
 
-Since attempts can be made to illegally acquire items in a range of ways in the Android App, the response content passed from the IAP server must be additionally identified in the App server to process the issuance of items. It is strongly recommended for you to follow the instructions below to block multiple illegal attempts in the App server: 
+安卓应用可以以各种不正当手法获取道具，因此，应用服务器将不断地确认从IAP服务器获取的回应内容，以进行道具发放。ONE商店建议开发者在应用服务器采用以下方法，以防范各种不正当行为。
 
-> * Confirm if the information of a product which requests the issuance of items in the App matches up with the information (appid, product_id, charge_amount, etc.) responded via the e-receipt verification API.
-* Check the purchase history time (log_time) and refuse to issue items for the purchases which were made more than a certain amount of time ago(less than 5 minutes are recommended).
-* If an item is successfully issued to a certain TID, save the corresponsing history. Any request for the issuance of the item to the same TID should be considered illegal, and such request must be rejected.
-* If an App abnormally terminates or a network error occurs in the processing of payment, it is recommended to use a logic in which the purchased item is allowed to be used after identifying the purchase history using the sendCommandRequest method
+> * 应核对应用中所请求道具发放的商品信息与通过电子发票验证用API来回应的信息（appid、product_id、charge_amount等）是否一致
+* 先确认购买记录时间（log_time），对超过一定时限（建议设定5分钟以内）的购买拒绝发放道具
+* 如果对一个TID已提供道具，先储存相应记录，如果用户又以同样的TID请求发放道具，则视为不正当行为，拒绝发放道具。
+* 在支付过程中，如果发生应用非正常性关闭或网络错误等问题，建议使用sendCommandRequest方法，确认购买记录后，使用已购买的道具。
