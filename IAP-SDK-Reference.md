@@ -803,14 +803,13 @@ void onResponse(Response response)
 
 <br>
 
-## Response Class
+## 回应类(Response Class)
 
-IapResultCallback. 
-This class converts the string type results received from the server into the class type. 
+这是关于响应类的说明。IapResultCallback调用onResponse时以参数传递。
 
-In the previous versions, the developer directly converted the results through the helper package in the sample project. However a modification is made in this version to pass the converted results to the developer.
+该类是将从服务器接到的Stiring形式的结果切换为“类（Class）”形式。已有的样本工程是开发者通过Helper组自行切换，自此次新版起，将采用切换后结果。
 
-All the fields allow direct access as public. All the fields could be null. If information is not received from the server, the default value will be null.
+所有filde都以公共（public）直接切入。所有field有可能是null。未从服务器获得的信息，基本上设为null。
 
 ```{java}
 
@@ -865,9 +864,9 @@ public static class Status {
 
 <br>
 
-## ProcessType Enum 
+## ProcessType Enum 说明
 
-This enum defines the type of request processing
+定义请求处理类型的enum。
 ```{java}
 
 public enum ProcessType {
@@ -876,29 +875,29 @@ public enum ProcessType {
 }
 ```
 
-> It is recommended to set FOREGROUND_IF_NEEDED by default.
+> 建议设定为FOREGROUND_IF_NEEDED
 
-In some cases, UI exposure is requested in the processing of request. For instance, 
+在处理请求的过程中会出现需显示 UI的情况，例如，
 
-- Permission request screen
-- ONE store service installation request screen
+- 请求允准的页面 
+- 请求安装 ONE store service的页面
 
-The cases mentioned above exist. If you want stop the request in these cases and receive error, request BACKGROUND_ONLY. 
+会出现以上情况。此时需停止请求，若愿确认错误，通过BACKGROUND_ONLY请求即可。
 
 <br>
 
-## RequestCallback Interface
+## RequestCallback 接口
 
-This callback interface is to receive results by calling IapPlugin.
+通过IapPlugin的呼叫获取结果的回调接口
 
-The callback is set by passing RequestCallback instance. RequestCallback instance is implemented by calling the request method. The corresponsing interface method is called according to the success or failure of request processing. 
+呼叫请求方法时，将实现的 RequestCallback实例以参数的形式传递，以此设定回调，此后根据请求成功与否呼叫相应的接口方法
 
-RequestCallback provides methods as below:
+RequestCallback将提供以下方法。
 
 |Methods|Description|
 |:------:|------|
-|onError|This callback function is called when request processing failed|
-|onResponse|This callback function is called when request processing succeeded|
+|onError|处理请求失败时调用的回调函数|
+|onResponse|请求处理成功后，接到回应时调用的回调函数|
 
 
 
@@ -908,9 +907,9 @@ RequestCallback provides methods as below:
 
 **Description**
 
-This callback function is called when request processing failed.
+处理请求失败时呼叫的回调函数
 
-> For the onError error code and message definition, refer to **[Home](./Reference-(ErrorCode))**
+> onError错误代码和错误信息串请参考以下内容。 **[以下内容。](./Reference-(ErrorCode))**
 
 
 **Syntax**
@@ -922,9 +921,9 @@ void onError(String rid, String errcode, String errmsg)
 
 **Parameters**
 
-- rid: request ID
-- errcode: error code
-- errmsg: error message
+- rid 请求ID
+- errcode 错误代码
+- errmsg 错误信息
 
 
 
@@ -936,9 +935,9 @@ void onError(String rid, String errcode, String errmsg)
 
 **Description**
 
- This callback function is called when request processing succeeded
+ 请求处理成功后，接到回应时调用的回调函数
  
-> For the onResponse result code and message definition, refer to **[ IAP Reference Result Code](./IAP-Reference-Result-Code)**
+> onError错误代码和错误信息串请见 **[引用](./IAP-Reference-Result-Code)**
 
 
 **Syntax**
@@ -950,31 +949,30 @@ public void onResponse(IapResponse response)
 
 **Parameters**
 
-response
-`IapResponse` The onResponse is the response data as listed below:
+response IapResponse 所实现的回应数据实例目录如下。
 
 |Methods|Descreption|
 |------|------|
-|getContentLength|This returns the length of the response data|
-|getContent|This returns the response data as InputStream|
-|getContentToString|This returns the response data as String |
-|getContentEncoding|This returns the character data encoding type|
+|getContentLength|退回回应数据长度|
+|getContent|将回应数据退回至InputStream。|
+|getContentToString|将回应数据退回至String。 |
+|getContentEncoding|退回字符编码格式。|
 
 
 - - - 
 
 <br>
 
-## IapResponse Interface
+## IapResponse 接口
 
-This is an interface to the server response data. The methods are listed as below:
+这是对服务器回应数据的接口，其方法目录如下。
 
 |Methods|Descreption|
 |------|------|
-|getContentLength|This returns the length of the response data|
-|getContent|This returns the response data as InputStream|
-|getContentToString|This returns the response data as String |
-|getContentEncoding|This returns the character data encoding type|
+|getContentLength|退回回应数据长度。|
+|getContent|将回应数据退回至InputStream。|
+|getContentToString|将回应数据退回至String。 |
+|getContentEncoding|退回字符编码格式。|
 
 
 
@@ -984,7 +982,7 @@ This is an interface to the server response data. The methods are listed as belo
 
 **Description**
 
-This method returns the length of the response data.
+退回回应数据长度。
  
 
 **Syntax**
@@ -996,7 +994,7 @@ long getContentLength())
 
 **Return**
   
-The length of the response data 
+回应数据长度。
 
 - - - 
 
@@ -1006,7 +1004,7 @@ The length of the response data
 
 **Description**
 
-This method returns the response data as InputStream.
+将回应数据退回至InputStream。
  
 
 **Syntax**
@@ -1018,7 +1016,7 @@ InputStream getContent() throws IOException
 
 **Return**
   
-Returns InputStream that can read the response data
+将回应数据退回至可读取的InputStream。
 
 - - - 
 
@@ -1026,7 +1024,9 @@ Returns InputStream that can read the response data
 - - - 
 **Description**
 
-This method returns the response data as String. The string is converted to the encoding method, which is returned as getContentEncoding (utf-8 is used as the default encoding method).
+将回应数据返回至String。字符串将转换为可返回getContentEncoding的编码方式。
+（基本编码方式为utf-8。）
+
 
 **Syntax**
 
@@ -1037,7 +1037,7 @@ String getContentToString()
 
 **Return**
   
-Returns the encoded result as String
+将编码结果退回至String。
 
 - - - 
 
@@ -1045,7 +1045,7 @@ Returns the encoded result as String
 - - - 
 **Description**
 
-This method returns the character data encoding type (utf-8 is used as the default encoding method).
+返回字符编码格式（基本编码方式为utf-8。）
 
 **Syntax**
 
@@ -1055,5 +1055,5 @@ String getContentEncoding()
 ```
 
 **Return**
-Returns the encoding type as String.
+将回应数据返回至String。
 - - - 
