@@ -1,101 +1,102 @@
 
-# Overview 
+# 摘要
 
-This guide describes Application DRM (hereafter referred to as “ARM”), which is provided by ONE store as a solution to prevent illegal copying of Apps. 
+本文主要介绍ONE商店所提供的应用DRM（以下称ARM），以防止应用的非法复制。
 
 <br>
 
 # Application DRM 
 
-ONE store 2nd Generation ARM is a dedicated Appication DRM of ONE store developer center. It intends to prevent illegal copying and falsification of the Apps distributed on ONE store.
-If a user purchases an App with the 2nd ARM on ONE store developer center and then runs the App, the encrypted code is unlocked and the App is executed after confirming if the user purchased the App that he/she runs and the user has proper permissions. 
-If an App is illegally distributed and a user has no permission, the user cannot run the App. Illegal falsification of the App is not possible since the code is encrypted. 
+ONE商店第二代ARM是ONE商店开发者平台专用的应用DRM，该解决方案是为了防止ONE商店里销售的应用非法复制和非法伪造而设计。
+使用者通过ONE商店开发者平台购买内建第二代ARM的应用，启动该应用时，系统确认相应使用者要执行的应用是否真正购买，是否授权后，应用才可被解密启动。
+非法流通的应用或未授权的使用者都无法启动相应应用。代码也处于加密的状态，因此无法进行非法伪造。
 
 <br>
  
-## How ARM Works
+## ARM操作方式
 
-The following picture briefly describes how ONE store 2nd Generation ARM is applied when an App developer uploads an App and how ARM works while a user buys/runs an App. 
+ONE商店开发者平台第二代ARM在应用开发者注册商品时怎样安装，使用者在购买执行应用时怎样操作，请见下图。
 
 
 ![ONE 스토어 2세대 ARM 동작 방식 ](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM01.png)
 
 
-1.	The App developer can apply ARM to Apps that he/she wants to publish by clicking ‘Apply ARM’ button provided by the security center of ONE store developer center. At that point, the developer can select the option of signing. If not selected, S-APK (Secure-APK) is generated and can be downloaded. If selected, SS-APK (Signed Secure- APK) is generated and can be downloaded.
+1.	应用开发者可以利用ONE商店开发者平台的安全中心提供的ARM安装按钮来安装ARM，并将其使用到想要销售的商品上。开发者在此过程中可以选择Signing与否，不选择则生成S-APK（Secure-APK），选择则生成SS-APK（Signed Secure- APK）并进行下载。
 
-2.	At the time when ‘Apply ARM’ button is clicked, the code is encrypted in the App, and ARM Client Loader is loaded to decode and execute the code. 
+2.	在选择ARM安装按钮时，应用内将实现加密，并将解密及执行的ARM Client Loader内建于应用中。
 
-3.	After that, the developer registers the finally signed SS-APK as a final Binary according to the App uploading process of ONE store developer center. 
+3.	之后开发者将最终进行“Signing”的SS-APK，按照ONE商店开发者平台商品注册过程，作为最终文档（Binary）上传。
 
-4.	When you purchse/execute an App applied with ONE store 2nd Generation ARM, the ARM Client Loader applied to the App is connected to the ARM Service to decipher the code and control execution according to permissions.
+4.	如果ONE商店用户购买已装有ARM的商品后，安装或启动时，ARM Client Loader与ARM Service将连接并进行解密，控制启动。
 
-5.	First-time network connection is required to check if the purchase is successfully made as you run the App applied with the ONE store 2nd Generation ARM. If the normal purchase history is checked, a license is saved in the device. Since then, if the license does not exist in the device, you can check through the network connection if the purchase is successfully made. 
+5.	要启动装有第二代ARM的商品时，为了确认正常购买与否，需连接一次网络，只要确认正常购买记录，就将Licence保存在终端设备里。之后，仅在终端设备里没有Licence时，通过连接网络确认正常购买与否。
 
 
 <br>
 
-## How to Apply ARM
+## ARM安装步骤
 
-**Acces the security center page via ONE store developer center > Apps > Security Center**
-
+**开发者平台 > Apps  > 安全中心**
+进入安全中心页面。
 
 
 ![개발자 사이트 – 보안 센터 접속](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM02.png)
 
 
-**‘Select Applied by OneStore developer center (Automatically)’(2nd Generation ARM)**
+**选择系统自动安装方式（第二代ARM）**
 
-Click Confirm button via Select Applied by OneStore developer center > Confirm
+选择系统自动安装方式后，点击【确认】按钮。
 
 ![보안 센터 – 시스템 자동 적용 방식 선택 후 확인](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM03.png)
 
 
-**Upload APK & Request Signing**
+**请求APK注册及签名**
 
-Upload the APK file to be encrypted.
+上传要加密的APK文档。
 
 ![보안 센터 –APK 파일 등록](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM04.png)
 
 ![ARM 적용중](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM05.png)
 
 
-**Download SS-APK (Signed Secure APK) or S-APK**
+**下载 SS-APK（Signed Secure APK）或者 S-APK**
 
-Once ARM is applied, you can download the encrypted and signed SS-APK.  
-However, if you have not entered signing information, you could download the unsigned S-APK. 
+ARM安装完毕后，可以下载完成加密及签名的SS-APK。但如果未输入签名信息，则下载未适用签名的S-APK。
 
 
-> Keystore uploaded for signing is deleted from the server and not saved after signing.
-> If the Keystone file is not uploaded, it will not be signed and the developer is required to directly sign it. 
+> 签名后，为签名而上传的Keystore将被服务器删除，不在保留。
+> 如果不上传Keystore文档，将无法签名，只能由开发者直接进行签名作业。
 
 ![보안 센터 – ARM 적용된 SS-APK 다운로드](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM06.png)
 
 
 
-**Download ARM Verification Tool & Register Test Device**
+**下载ARM审核工具及注册测试终端设备**
 
->Download ARM verification tool at: Verification Tool Download.
-> <span name="download">**[Tool Download.](http://dev.tstore.co.kr/devpoc/reference/attach/ARM_Developer_release_apk.zip/TstoreDevCenter/Tools_ARM)**</span>
+> 下载ARM审核工具。 
+> <span name="download">**[下载审核工具 ](http://dev.tstore.co.kr/devpoc/reference/attach/ARM_Developer_release_apk.zip/TstoreDevCenter/Tools_ARM)**</span>
 > 
 
-You can register the mobile phone numbr or MAC address to test ARM at [ Security Ceneter> Manage Test Device]()
+在 安全中心> 测试终端设备管理可注册要测试的手机号码或MAC地址。 [安全中心> 测试终端设备管理]()
 
 ![Self 검증 – App 보안센터 > Test 단말 관리](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM07.png)
 
 ![Test 단말정보 관리](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM08.png)
 
-**Install SS-APK (Signed Secure APK) in Test Device & Perform Test**
+**将SS-APK(Signed Secure APK)安装于测试用终端设备，并进行测试**
 
-For the test checklist detail, refer to Tools *[Reference](./Tools-Reference)* 
+F详细测试确认事项，请参见 *[引用](./Tools-Reference)* 
 
 
-> <span name="signing"> Refer to Signing & Zipalign</span>
+> 参考 Signing & Zipalign
 > 
-> If ARM is applied, the signing information applied to the original APK (P-APK) changes. So you are required to upload keystore, or sign again and execute Zipalign to upload Apps and update the existing Apps
+> 如果装有ARM，会变更原版APK（P-APK）的signing信息，为了商品销售以及更新已有商品，上传keystore或者在signing后执行Zipalign。
+ 
+
 > 
 > ![사이닝 안내](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM09.png)
 > 
->   - jarsigner is included in  jdk/bin, and zipalign is in android-sdk/tools.
->   - For more detail, refer to the following URLs
+>   - jarsigner在 jdk/bin 里， zipalign包含在 android-sdk/tools 里。
+>   - 详情请见如下网址
 >       * [http://developer.android.com/tools/publishing/app-signing.html](http://developer.android.com/tools/publishing/app-signing.html)
 >       * [http://developer.android.com/intl/ko/tools/help/zipalign.html](http://developer.android.com/intl/ko/tools/help/zipalign.html)
