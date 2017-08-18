@@ -1,14 +1,14 @@
-## Terminology
+## 术语介绍
 
-|Required Terminology|Description|Remarks|
+|主要术语|说明|备注|
 |:-----:|-----|-----|
-|PID|PID stands for Product Identifier. It is a unique ID value issued for an In-App product once the In-App product is added to and published for an uploaded App.|The PID must not be confused with the AID|
+|PID|为Product ID的简称，如果新增应用内商品，系统则会发行固有应用内商品的固有ID|留意与AID混淆|
 
 <br>
 
-## Support Client Version
+## 客户端支持版本
 
-|Store Version|Remarks|Package Name|Support Version|
+|商店版本|备注|包名|支持版本|
 |:-----:|:-----:|:-----:|-----|
 |T store| - |com.skt.skaf.A000Z00040 | Versionname : Version name : 4.54, version code : above 121 |
 |Olleh Market | Freeload version |com.kt.olleh.storefront |Version code: 4101, version name: above 4.1.01 |
