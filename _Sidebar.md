@@ -11,3 +11,6 @@
 * ARM
   * [ARM开发_开发者指南](./ARM-Developer-Guide)
   * [ARM开发_引用](./ARM-Reference)
+* Tools
+  * [连接规格开发_开发者指南](./Tools-Developer-Guide)
+  * [Tools Reference](./Tools-Reference)
