@@ -10,18 +10,18 @@
 
 |商店版本|备注|包名|支持版本|
 |:-----:|:-----:|:-----:|-----|
-|T store| - |com.skt.skaf.A000Z00040 | Versionname : Version name : 4.54, version code : above 121 |
-|Olleh Market | Freeload version |com.kt.olleh.storefront |Version code: 4101, version name: above 4.1.01 |
-|Olleh Market | Install version | com.kt.olleh.istore |Version code: 4001, version name: above 4.0.01 |
-|U+Store | LTE device| com.lguplus.appstore | Version Name = 02.00.00 / Version Name = 02.00.00 / Version Code = above 20000  |
-|U+Store |3G device | android.lgt.appstore | Version Name = 02.00.00 / Version Name = 02.00.00 / Version Code = above 20000 |
+|T store| - |com.skt.skaf.A000Z00040 | 版本名称：4.54，版本代码: 121以上 |
+|Olleh Market | 预载版本 |com.kt.olleh.storefront |版本代码: 4101，版本名称: 4.1.01 以上 |
+|Olleh Market | 安装版本 | com.kt.olleh.istore |版本代码: 4001，版本名称: 4.0.01 이상 |
+|U+Store | LTE终端 | com.lguplus.appstore | Version Name = 02.00.00 / Version Code = 20000 以上 |
+|U+Store |3G终端 | android.lgt.appstore | Version Name = 02.00.00 / Version Code = 20000 以上 |
 
 <br>
 
-## Designate Store (Deprecated)
+## 选定商店(Deprecated)
 
-The content below has been Deprecated.	
-It is recommended to use `common` only as the delimiter for store selection.
+以下内容不建议使用（Deprecated处理）
+作为选定商店的分隔符，建议使用common方式。
 
 
 
@@ -30,14 +30,14 @@ onestore://{store selection }/product/{product PID}?view_type={value}
 
 ```
 
-|Store Selection | Case  |   Action|
+|选定商店 | 假设 | 动作 |
 |:-----:|-----|-----|
-|common  |If only one store Client is installed  | Immediately connect to the corresponding store. |
-|common |If more than 2 store Clients are installed  | Select an App selection window and the store the user wants|
-|tstore<br /><br />ollehmarket<br /><br />uplusstore  |If only one store Client is installed |Immediately connect to the corresponding store, if the corresponding store’s Client is installed. <br /><br />Stop working if the corresponding store’s Client is not installed (no response).|
-|tstore<br /><br />ollehmarket<br /><br />uplusstore  |If more than 2 store Clients are installed | Immediately connect to the corresponding store, if the corresponding stores’ Clients are installed. <br /><br />Stop working if the corresponding store’s Clients are not installed (no response).|
+|common  |只安装一个应用商品客户端时  | 立即连接相应商店 |
+|common |已安装两个以上应用商品客户端时  | 首先显示一个画面，可自行选择欲连接的商品|
+|tstore<br /><br />ollehmarket<br /><br />uplusstore  |只安装一个应用商品客户端时 |如果已安装相应商店客户端，立即连接 <br /><br />如果未安装相应商店客户度昂，停止操作（无回应）|
+|tstore<br /><br />ollehmarket<br /><br />uplusstore  |已安装两个以上医用商品客户端时 | 如果已安装相应商店客户端，立即连接 <br /><br />如果未安装相应商店客户度昂，停止操作（无回应）|
 
-**Sample**
+**示例**
 ```{http}
 
 onestore://common/product/{product PID}?view_type={view_type}
@@ -50,68 +50,66 @@ onestore://uplusstore/product/{product PID}?view_type={view_type}
 
 <br>
 
-# URL Scheme Connection Reference
-
-## 1. Product Detail View Reference
-
+# 关于URL scheme连接的引用
+## 1.商品详细查看的引用
 > command `onestore://common/product/{product id}?[view_type={view_type}]`
 
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |:-----:|:-----:|:-----:|:-----:|:-----:|-----|
-|product id|String|M|10 digit number|`0000252337`|This is the Product PID (numerical ID)|
-|view_type|integer|O|1|`1`|view_type=1 : moves to user reviews<br />view_type=2 : moves to related products<br />view_type=3 : automatic installation|
+|product id|String|M|十位数数字|`0000252337`|商品的PID（数字）|
+|view_type|integer|O|1|`1`|view_type=1 : 转移到使用留言<br />view_view_type=2 : 转移到相关商品<br />view_view_type=3 : 自动安装|
 
-> The automatic installation starts after being moved to the detail page and the user is identified (do you want to install A?).<br/>
-> (1) The automatic installation occurs for the products that have already been purchased (reinstalled even if it is already installed)
-> (2) If a product is for free and has no purchase history, a purchase history is automatically generated and then automatically installed. 
-> (3) If a product is for charge, move to the payment page (the user identification window is not needed because automatic installation does not start). <br/>
+> T自动安装功能是首先转移到详细页面，确认使用者后继续进行。（要安装A吗？）<br/>
+> (1) 如果商品为已购买的商品，将进行自动安装（即使已装有，也会再次安装）
+> (2) 如果商品为免费商品，且无购买记录，将生成购买记录，此后再进行自动安装 
+> (3) I如果商品为收费商品，将转移到支付页面（由于未进行自动安装，不需要确认使用者提示窗)  <br/>
 
 <br>
 
-## 2. Product Search View Reference
+## 2. 商品搜索查看的引用
 
 > command  `onestore://common/search/{query}`
 
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-|Query|String|M|20 byte|`Naver App`|Enter query|
+|搜索词|String|M|10 digit number|`0000252337`|输入搜索词|
 
 <br>
 
-## 3. Request Update
+## 3. 请求更新
 
 > command  `onestore://common/product/bg_update/{product id}`
 
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-|product id|String|M|10 digit number|`0000252337`|This is the Product PID (numerical ID)|
+|product id|String|M|十位数数字|`0000252337`|商品的PID（数字）|
 
-### Note for Update Request Specification 
- 1. Update takes place in Background, and progress is shown through Noti.
- 2. Requests are ignored if the latest version has already been installed.
- 3. It operates only when the user has a ONE store membership since it works based on the membership. 
- 4. If you do not have the membership or fail to sign up, a login screen for authentication is automatically executed.
- 5. It operates if a paid App already has the purchase history. 
- 6. It automatically processes and downloads a free App. 
+### 请求更新时规格的参考事项
+ 1. 更新在Background进行，通过提示（Noti）告诉用户进程。
+ 2. 若已经装有最新版本，将无视对于更新的请求。
+ 3. 该动作只针对会员，只有ONE商店会员操作，系统才会有反应。
+ 4. 用户若不是会员，或者失败登录，将显示登录画面。
+ 5. 收费应用：已有购买记录才可启动。
+ 6. 免费应用：自动进行购买处理，并下载。 
 
 <br>
 
 
-## 4. Check referrer Statistics
+## 4. 查询referrer统计
 
 > command  `onestore://common/{Individual connection commands}?refType=(Int)&referrer=(STRING)&callerType=(INT)`
 
-|refType|referrer|callerType|Remarks|
+|refType|referrer|callerType|备注|
 |:-----:|:-----:|-----|-----|
-|1|package name|7: Android app<br />8: web browser<br />9: text message (SMS)<br />10: push message(GCM, etc.)<br />11: advertising network (T-AD, etc,)|This calls the PKG name in an App. Otherwise, it is recommended to call the types of URL (UTF-8). |
-|2|URL|Same above|Same above|
-|3|Partner company’s name + PID|15|It is recommended to use for a separate partner marketing.|
+|1|package name|7: Android app<br />8: 网页浏览器<br />9: 短息(SMS)<br />10: 推送信息（GCM 等）<br />11: 广告网络 (T-AD 等）|通过应用呼叫时，建议使用包名（PKG Name）,除外都使用URL (UTF-8)呼叫 |
+|2|URL|相同|相同|
+|3|合作伙伴名称 + PID|如果与合作伙伴共同进行营销活动，建议使用该方法|
 
 <br>
 
-# Server side API
+# 服务端API
 
-## Check PID & Version Name with packageName
+## 使用包名（packageName）确认PID及版本名称
 
 > command `http://m.onestore.co.kr/mobilepoc/api/getAppVersion.omp?pkgNm={Package Name}&deviceModelCd={Model name}&osVer={OS version}`
 
@@ -119,29 +117,29 @@ onestore://uplusstore/product/{product PID}?view_type={view_type}
 
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |:-----:|-----|:-----:|-----|-----|-----|
-|pkgNm|String|M|`??100`|`com.nhn.android.search` | This is the package name of the App|
-|deviceModelCd|String|O|`??100`|`SM-N920S` |This is the model name of the device|
-|osVer|String|O|5|`6.0.1`|This is the OS version of the device|
+|pkgNm|String|M|`??100`|`com.nhn.android.search` | 应用的包名|
+|deviceModelCd|String|O|`??100`|终端设备的型号|
+|osVer|String|O|5|`6.0.1`|终端设备的OS版本|
 
 **Response Parameters**
 
 |Parameter|Type|Mandatory |sample|Description|    
 |:-----:|:-----:|:-----:|-----|-----|
-|menuId|String|M|`DP04202`|This is the detailed category code|
-|menuNm|String|M|`information/common sense`|This is the detailed category name|
-|game|T/F|M|`false`|If it falls into the game category or not|
+|menuId|String|M|`DP04202`|详细分类代码|
+|menuNm|String|M|信息/常识|详细分类名称|
+|game|T/F|M|`false`|是否为游戏分类|
 |result| - | M | - | - |
-|desc|String|M|`success`|This is the result message|
-|code|String|M|`000`|This is the result code (refer to the below)|
-|prodId|String|M|`0000252337`|This is the product PID |
-|title|String|M|`naver  - NAVER`|This is the product name|
-|verNm|String|O|`7.3.2`|This comes only when the version name, device name, and OS version are registered|
-|verCd|String|O|`732`|This comes only when the version code, device name, and OS version are registered|
-|topMenuId|String|M|`DP30`|This is the top-level category code|
-|topMenuNm|String|M|`App`|This is the top-level category name|
-|sellerNm|String|M|`NAVER Corp.`|This is the publisher’s name|
+|desc|String|M|`success`|结果信息|
+|code|String|M|`000`|结果码（请见下面说明）|
+|prodId|String|M|`0000252337`|商品PID  |
+|title|String|M|`naver  - NAVER`|商品名称|
+|verNm|String|O|`7.3.2`|版本名称，只有注册终端设备名称和OS版本才会显示|
+|verCd|String|O|`732`|版本名称，只有注册终端设备名称和OS版本才会显示|
+|topMenuId|String|M|`DP30`|最大分类代码|
+|topMenuNm|String|M|`App`|最大分类名称|
+|sellerNm|String|M|`NAVER Corp.`|销售者名称|
 
-**Response if Model Name Is Not Entered**
+**不输入型号时回应**
 
 ```{json}
 {
@@ -163,7 +161,7 @@ onestore://uplusstore/product/{product PID}?view_type={view_type}
 ```
 
 
-**Response if Model Name Is Entered**
+**输入型号时回应**
 
 ```{json}
 {
