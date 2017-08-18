@@ -8,6 +8,8 @@
   * [IAP开发_服务器API引用](./IAP-Reference-Server-API)
   * [IAP开发_结果码引用](./IAP-Reference-Result-Code)
   * [IAP开发_请求及回应案例](./IAP-Sample-Specification)
+  * [快速指南](./IAP-Quick-Guide)
+
 * ARM
   * [ARM开发_开发者指南](./ARM-Developer-Guide)
   * [ARM开发_引用](./ARM-Reference)
