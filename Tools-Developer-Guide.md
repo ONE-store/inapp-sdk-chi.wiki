@@ -1,41 +1,41 @@
 
-# Overview
+# 摘要
 
-This guide describes URL Scheme connection and various APIs of the ONE store App.
-
-<br>
-
-# URL Scheme Connection of ONE store App
-
-Please try `custom URL scheme` to run mobile Apps and ONE store Apps in the browser. Strings like `http://`, `ftp://`, `market:`// are called `URL scheme’` The way to execute an App via the URL scheme is as follows:    
-
-- The URL scheme is passed to the system when hyperlink is clicked in the App or web page
-- Check the URL scheme passed by the system to see if the App is executable
-- If the App can receive this URL scheme, the App is run and delivered with this URL.
-- While being executed, the App performs certain features by referring to the contents included in the URL.
-
-> If you run ONE store App on the web page using the URL scheme, you are required to implement an exception handling feature for an App, which is not installed. 
+本文主要说明ONE商店应用的URL Scheme连接方法及各种API事项。
 
 <br>
 
-## URL Scheme Configuration
+# ONE商店应用URL Scheme连接
 
-> For more on each call specification, refer to Tools [**Reference**.](./Tools-Reference)
+使用一下custom URL scheme，能在移动应用及浏览器启动ONE商店应用。通常http://、ftp://、market://称为 url scheme。通过url scheme启动应用的方式如下。
+
+- 应用或网页中点击超链接时，将url scheme传送至系统
+- 系统收到url scheme后，确认有没有可启动的应用
+- 如果找到能接收相应url scheme的应用，将会在启动应用的同时传送url
+- 在启动应用的过程中，参照在url所包含的内容，执行特殊功能
+
+> 如果在网页通过url scheme启动ONE商店应用时，应该要体现未安装该应用时的例外处理。
+
+<br>
+
+## URL Scheme组成部分 
+
+> 各个规格详情请见 [**引用。**.](./Tools-Reference)
 
   
-### App/Game Detail Call
+### 应用和游戏的详细信息呼叫
 
-In Product View, the clients of each mobile operator move to ‘See Details’ sceen for the corresponding product ID (‘See Details’ screen of a single product).
+商品查看是各家移动通信公司应用商店客户端根据相应指令跳转到对商品ＩＤ的详细画面。（单项商品的详细查看画面）
 
 
 
-**Specification**
+**规格**
 ```{http}
 onestore://common/product/{product ID = PID}?view_type={value}
 
 ```
 
-**Sample**
+**示例**
 ```{http}
 onestore://common/product/0000252337?view_type=1
 
@@ -43,18 +43,18 @@ onestore://common/product/0000252337?view_type=1
 
 <br>
 
-### Search Call
+### 搜索呼叫
 
-In Search View, the ONE store App shows the search result screen for the corresponding query.
+搜索查看是ONE商店应用对相应搜索词的搜索结果画面。
 
 
-**Specification**
+**规格**
 ```{http}
 onestore://common/search/{query}
 
 ```
 
-**Sample**
+**示例**
 ```{http}
 onestore://common/search/naver app
 
@@ -62,18 +62,18 @@ onestore://common/search/naver app
 
 <br>
 
-### Request Update (Automatic Installation)
+### 更新请求（自动安装）
 
-If the corresponding product is not the latest version, the updated version is automatically downloaded and installed at the update request of App/game products. The update works when the PKG name of the product to request update does match the PKG name of the product to be downloaded.
+当收到更新应用、游戏商品等的请求时，如果商品不是最新版本，将会自动下载并安装更新版本。当请求更新商品的PKG与即将要下载的商品的PKG名称相同时则会启动。
 
 
-**Specification**
+**规格**
 ```{http}
 onestore://common/product/bg_update/{product ID = PID}
 
 ```
 
-**Sample**
+**示例**
 ```{http}
 onestore://common/product/bg_update/0000252337
 
@@ -81,65 +81,63 @@ onestore://common/product/bg_update/0000252337
 
 <br>
 
-### Connection to Shorten URLs
+### 使用短网址（Shorten URL）连接
 
-You can easily generate a connection address of App detail page by using product ID.
+可使用商品ID，简短地生成应用详细页面网址。
 
-**Specification**
+**规格**
 ```{http}
 http://onesto.re/{productID}
 
 ```
 
-**Sample**
+**示例**
 ```{http}
 http://onesto.re/0000252337
 
 ```
 
-> **Process Redirects of Current Specification**
+> **已有规格的重定向（Redirects）处理**
 > 
-> The current connection specification individually used in each store is automatically redirected. That means, an additional development is separately needed for the currently published products. 
+> 各家应用商店所使用的连接规格将会实现自动重定向处理。因此，商品已经处于销售中，则无需另行开发。
 
  
-> |Current Spec.|Redirect|New Spec.|
+> |已有规格|重定向|新规格|
 > |-----|-----|-----|
 > |![기존연동규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore004.png)|![리다이렉트](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|![신규 규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore005.png)|
 > 
 
 <br>
 
-### Check referrer Statistics
+### referrer 统计查询
 
-If the statistic value of intent is required, enter the following items in common after command according to the following criteria. 
-
-
-> For more detail, refer to Tool [**Reference**.](./Tools-Reference)
+如果需要intent统计，按照以下标准，在指令后面统一输入以下内容。
 
 
-**Specification**
+> 详情请见引用。 [**引用**.](./Tools-Reference)
+
+
+**规格**
 ```{http}
 onestore://common/{individual connection command}?refType=(Int)&referrer=(STRING)&callerType=(INT) 
 
 ```
 
-**Sample**
+**示例**
 
-If you connect to the FINAL FANTASY VI (0000652407) download page in FINAL FANTASY I(com.square_enix.android.finalfantasy_sp),
+从最终幻想1（com.square_enix.android.finalfantasy_sp）连接至最终幻想6（0000652407）下载页面时，
 
 ```{http}
 onestore://common/product/0000652407?refType=1&referrer=com.square_enix.android.finalfantasy_sp&callerType=7
 
 ```
 
-
-If you connect to the FINAL FANTASY VI (0000652407) download page in the event web page,
+在活动网页中连接至最终幻想6（0000652407）下载页面时，
 
 ```{http}
 onestore://common/product/0000652407?refType=2&referrer=http://goo.gl/tQu1mP&callerType=8
 ```
-
-If you connect to the FINAL FANTASY VI (0000652407) download page in partnership with HUNGRY APP(0000309884), 
+与Hungryapp（0000309884）合作，连接至最终幻想6（0000652407）下载页面时，
 
 ```{http}
 onestore://common/product/0000652407?refType=3&referrer=HUNGRY APP+0000309884&callerType=15
@@ -147,15 +145,15 @@ onestore://common/product/0000652407?refType=3&referrer=HUNGRY APP+0000309884&ca
 
 <br>
 
-## Call URL scheme from Mobile Web page
+## 在移动网站呼叫URL scheme
 
-Enter the custom URL, which is defiend above as the html hyperlink reference. Configure the html page to branch as seen below when the user clicks the corresponding link.
+通过html hyperlink reference输入所定的custom url。构建html页面，以实现使用者选择相应链接时如以下方法处理。
 
-### How to Implement Processing Method When App Is Not Installed
+### 未安装应用时所实现的处理方法
 
-It can be immediately executed with an App. However, if setTimeout occurs using javascript timer without an App, use a method of branching to other stores, including mobile web pages or Google Play (if the App is not installed, an error pop-up could be shown for a while before moving to other pages). Seen below is an example script configuration. 
+如果已安装应用，则即可启动，但未安装，因为使用javascript timer而发生setTimeout，可转移到其他移动网站或谷歌应用商店（Goole play）等。（如果未安装应用，在转移页面之前，有可能显示有误的提示窗。）详细处理方式如下。
 
-> You may need to process iframe to hide system error messages. The use of intent scheme allows simpler processing.
+> 为了隐藏系统错误信息，有可能需要以 iframe处理等。如果使用intent scheme，处理起来更简单。
 
 ```{javascript}
 
@@ -178,25 +176,25 @@ function onClickApp(url) {
 
 <br>
 
-# Server side API
+# 服务端API
 
-## Check PID & Version Name with packageName
+## 以包名（packageName）确认PID和版本
 
-If the product has already been launched, you can check PID and a range of information with packageName `openAPI`
+如果商品已面市，可以通过packgeName的openAPI确认PID以及各种信息。
 
-> For more detail, refer to Tool [**Reference**.](./Tools-Reference)
+> 详情请见引用。 [**引用**.](./Tools-Reference)
 
-**Request Specification**
+**请求规格**
 ```{http}
 http://m.onestore.co.kr/mobilepoc/api/getAppVersion.omp?pkgNm={package name}&deviceModelCd={model name}&osVer={OS version}
 ```
 
-**Request Sample**
+**请求示例**
 ```{http}
 http://m.onestore.co.kr/mobilepoc/api/getAppVersion.omp?pkgNm=com.nhn.android.search&deviceModelCd=SM-N920S&osVer=6.0
 ```
 
-**Response Sample**
+**回应示例**
 
 ```{json}
 {
