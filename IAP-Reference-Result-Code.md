@@ -202,209 +202,210 @@ String requestId = bundle.getString(IapPlugin.EXTRA_REQUEST_ID);
 |4518|[Danal] 已经超出本月手机支付限额。 请与Danal客户中心1566- 3355联系。|
 |4519|[Danal] 加入（转让名义）后未满3天，无法进行小额支付。|
 |4520|[Danal] 您的手机号码已申请停止自动支付服务。请与移动通信公司联系。|
-|4521|[Danal] This month’s mobile payment limit is exceeded. Please contact our customer center (1566-3355).|
-|4522|[Danal] The mobile operator’s policy does not allow you to use automatic payment. |
-|4523|[Danal] The mobile operator’s policy does not allow you to use micropayments. |
-|4524|[Danal] Please re-enter the Resident Registration Number (RRN) of the mobile phone number subscriber.|
-|4525|[Danal] This month’s payment limit is exceeded, and payment is not available. [Dana customer center: 1566-3355]|
-|4526|[Danal] Authentication error: the approval number is incorrect. Please check the text message again.|
-|4527|[Danal] Age limit error: underage subscribers are not allowed to use Danal’s micropayment service.|
-|4596|[Danal] Authentication information and payment information do not match. Please check again.|
-|4597|[Danal] Refund failed. Please contact the person in charge.|
-|4598|[Danal] The approval number is incorrect. Please check again.|
-|4599|[Danal] Danal connection failed.|
-|4600|[Culture Land] Culture Land connection result is Failure|
-|4601|[Culture Land] This ID has limited login access, and is not available. For inquiry, call to :1577-2111|
-|4602|[Culture Land] This IP has limited login access. Please use other computer. For inquiry, call to: 1577-2111|
-|4603|[Culture Land] This IP is not available due to multiple failed login attempts made from this IP. For inquiry, call to: 1577-5211|
-|4604|[Culture Land] This computer is not available due to multiple failed login attempts made from this computer. For inquiry, call to: 1577-5211|
-|4605|[Culture Land] Access is restricted by the use of multiple Culture Land IDs. For inquiry, call to: 1577-2111|
-|4606|[Culture Land] You entered an incorrect ID or password. Please check it at Culture Land.|
-|4607|[Culture Land] Culture Cash has been stored in the Culture Land Security Vault. Please withdraw Culture Cash from the Security Vault.|
-|4608|[Culture Land] Login failed. Please try it out later. Customer center: 1577-2111|
-|4609|[Culture Land] This IP is not specified. Please check the specified IPs in the Culture Land Security 4609 Center. |
-|4610|[Culture Land] Login failed. Please try it out again.|
-|4611|[Culture Land] Payment authentication number does not exist. Please create a payment authentication number in the Culture Land and make payment.|
-|4612|[Culture Land] Culture Land login failed. Please check the authentication method and try it out again. |
-|4613|[Culture Land] This gift certificate number is not registered. Please enter a correct gift certificate number. [For inquiry, call to: 1577-2111]|
-|4614|[Culture Land] This gift certificate has already been used. Please check if the certificate is used in the Culture Land homepage. [For inquiry, call to: 1577-2111]|
-|4615|[Culture Land] The number of failed attempts to register the gift certificate is exceeded. Please contact Culture Land customer center (1577-2111).|
-|4616|[Culture Land] The limit of use for the one-day cultural gift certificate is exceeded. Please try it again tomorrow.|
-|4617|[Culture Land] The Culture Cash balance is negative in your account. Please charge Culture Cash and try it out again. |
-|4618|[Culture Land] Your information is incorrect. Please log in again and make payment.|
-|4619|[Culture Land] Payment amount is not sufficient. Please charge Culture Cash and try it out.|
-|4620|[Culture Land] Please confirm your identification in the Culture Land homepage and try it out. |
-|4621|[Culture Land] The payment authentication number that you entered is incorrect. Please check it again and make payment. |
-|4622|[Culture Land] The membership information is incorrect. Please log in again and make payment.|
-|4623|[Culture Land] The mobile phone number is incorrect. Please check the mobile phone number in the Culture Land homepage. |
-|4624|[Culture Land] Payment authentication number does not exist. Please generate a payment authentication number in the Culture Land and make payment.|
-|4798|[Culture Land] Time-out occurs during connection|
-|4699|[Culture Land] Culture Land connection failed.|
-|4700|[OK CASHBAG] OK CASHBAG connection result is Failure.|
-|4701|[OK CASHBAG] This conversion-requested point is not registered.|
-|4702|[OK CASHBAG] This conversion point is not registered.|
-|4703|[OK CASHBAG] Membership conversion limit is exceeded. | 
-|4704|[OK CASHBAG] Franchise conversion limit is exceeded.|
-|4705|[OK CASHBAG] This card does not provide the service.|
-|4706|[OK CASHBAG] Membership point does not exist. |
-|4707|[OK CASHBAG] Discount amount is exceeded.|
-|4708|[OK CASHBAG] The maximum number of failed attempts per day is exceeded.|
-|4709|[OK CASHBAG] The coupon is not available.|
-|4710|[OK CASHBAG] The monthly limit is exceeded|
-|4711|[OK CASHBAG] The number of use limit is exceeded.|
-|4712|[OK CASHBAG] The use limit point is exceeded.|
-|4713|[OK CASHBAG] Membership limit criteria are not registered.|
-|4714|[OK CASHBAG] The number of deduction limit is exceeded.|
-|4715|[OK CASHBAG] This membership is confirmed to be deactivated.|
-|4716|[OK CASHBAG] The membership status is not normal. |
-|4717|[OK CASHBAG] This membership is deactivated.|
-|4718|[OK CASHBAG] The sales amount of more than KRW500K cannot be processed. |
-|4719|[OK CASHBAG] The sales amount above the limit cannot be processed.|
-|4720|[OK CASHBAG] This is not a discount membership.|
-|4721|[OK CASHBAG] You are not eligible for discount. |
-|4722|[OK CASHBAG] Error occurred since an incorrect password was entered more than 3 times.|
-|4723|[OK CASHBAG] The password does not match.|
-|4724|[OK CASHBAG] If the available points are less than 5K, you cannot use the points.|
-|4725|[OK CASHBAG]If the available points are less than 50K, you cannot redeem the points in cash. |
-|4726|[OK CASHBAG] If the password is the date of birth, you cannot use the points.|
-|4727|[OK CASHBAG] You cannot use the points due to the lack of points.|
-|4728|[OK CASHBAG] You cannot use this card since its validity period expired. |
-|4729|[OK CASHBAG] It is not available because usage is restricted in this franchise.|
-|4730|[OK CASHBAG] Password number/Authentication number Error|
-|4731|[OK CASHBAG] 10 cumulative errors occur with the incorrect password. |
-|4732|[OK CASHBAG] It is not available because the approval for use is not made.| 
-|4733|[OK CASHBAG] The exceeded purchase amount cannot be processed.|
-|4734|[OK CASHBAG] Error occurs because the password type is not entered.|
-|4735|[OK CASHBAG] The password and the date of birth do match.|
-|4736|[OK CASHBAG] Error occurs in the number of online passowords.|
-|4737|[OK CASHBAG] Error occurs in 4 consecutive digits.|
-|4738|[OK CASHBAG] The online password does not match.|
-|4739|[OK CASHBAG] The online password does not exist.|
-|4794|Time-out occurs during connection to OK CASHBAG.|
-|4795|[OK CASHBAG] This card is not available.|   
-|4796|[OK CASHBAG] The card cannot be changed and registered.|
-|4797|[OK CASHBAG] The card cannot be deleted.|
-|4798|[OK CASHBAG] The card cannot be registered. |
-|4799|[OK CASHBAG] OK CASHBAG connection failed..|
-|4800|[DOTORI] DOTORI connection result is Failure.|
-|4801|[DOTORI] Error occurs in membership information. Please check the membership status. |
-|4802|[DOTORI] The available DOTORI amount is insufficient.|
-|4803|[DOTORI] DOTORI payment limit is exceeded.|
-|4804|[DOTORI] The paid amount is larger than the reserved amount. Please make payment again. |
-|4805|[DOTORI] The paid amount is negative.|
-|4806|[DOTORI] It is not an allowed IP address. Please check if the IP address is allowed in the website.|
-|4807|[DOTORI] The TID was already reserved. Please contact the person in charge.|
-|4808|[DOTORI] This service ID is registered to block international IP. Please contact the person in charge.|
-|4809|[DOTORI] The mobile phone is suspected of being stolen. Please contact the person in charge.|
-|4810|[DOTORI] DOTORI gift is suspected of being stolen. Please contact the person in charge.|
-|4897|[DOTORI] Time-out occurs during connection to DOTORI server.|
-|4898|[DOTORI] Sending SMS failed. Please contact the person in charge.|
-|4899|[DOTORI] DOTORI connection failed.|
-|4900|ECG connection result is Failure.|
-|4999|ECG connection failed.|
-|5000|[T-money] T-money connection result is Failure.|
-|5001|[T-money] The USIM chip inserted in the mobile device cannot use Mobile T-money.|
-|5002|[T-money] If you cannot continue to check the T-money balance, please check through the Mobile T-money service.  |
-|5003|[T-money] The payment error is caused by the network failure. Please make payment again.|
-|5004|[T-money] You cannot make payment because the version of the Mobile T-money installed in the device is low. Please upgrade the Mobile T-money App.|
-|5005|[T-money] The Mobile T-money balance is insufficient. Please check again and make payment.|
-|5006|[T-money] The transaction history does not exist.|
-|5007|[T-money] Payment failed.|
-|5098|[T-money] Time-out occurs during connection.|
-|5099|[T-money] T-money connection failed.|
-|5199|OCG connection failed.|
-|5200|PayPin payment failed.|
-|5300|T-membership points are not checked. Please contact the customer center via 114.|
-|5301|T- membership card validity period expired. Please contact customer center via 114.|
-|5302|T- membership point limit is increased and available.|
-|5303|The number of T- membership point use is exceeded, and not available.|
-|5304|The date of birth and gender that you entered do not match the membership information.|
-|5397|Time-out occurs during connection to the T- membership. |
-|5398|T- membership payment amount is not valid.|
-|5401|INICIS user authentication failed.|
-|5402|INICIS user authentication failed.|
-|5403|Failed to issue ISP Billing Key.|
-|5404|Card payment TID is not valid.|
-|5405|Credit card payment amount is not valid.|
-|5406|Credit card payment failed.|
-|5407|INICIS connection failed.|  
+|4521|[Danal] 已超出本月手机支付限额。请与客户中心（1566-3355）联系。|
+|4522|[Danal] 因移动通信公司政策原因，无法利用自动支付服务。 |
+|4523|[Danal] 因移动通信公司政策原因，无法利用小额支付服务。 |
+|4524|[Danal] 请重新输入手机用户的身份证件号码。|
+|4525|[Danal] 超出当月限额。[Danal客户中心 1566-3355]|
+|4526|[Danal] 认证错误：验证号码有误。请查正短信。|
+|4527|[Danal] 限制年龄错误：未成年会员无法利用Danal小额支付服务。|
+|4596|[Danal] 认证信息和支付信息不一致。请查正后使用。|
+|4597|[Danal] 退款失败。请与工作人员联系。|
+|4598|[Danal] 验证号码不一致。 请查正后使用。|
+|4599|[Danal] Danal连接失败。|
+|4600|[Culture Land] CULTURE LAND连接失败。|
+|4601|[Culture Land] 您的账号被限制登录，无法使用服务。询问：1577-2111|
+|4602|[Culture Land] 您的IP被限制登录，请使用其他电脑。询问：1577-2111|
+|4603|[Culture Land] 该IP多数登录失败，无法使用服务。询问：1577-2111|
+|4604|[Culture Land] 该电脑已经有多个登录，无法使用服务。询问：1577-2111|
+|4605|[Culture Land] 您在使用多个ID，因此限制使用服务。询问：1577-2111|
+|4606|[Culture Land] 账号或密码有误。请到CULTURE LAND确认。|
+|4607|[Culture Land] CULTURE CASH保管在CULTURE LAND安心金库。请到安心金库领取CULTURE CASH。|
+|4608|[Culture Land] 登录失败。请稍后使用。|
+|4609|[Culture Land] 不是指定IP。请到CULTURE LAND安全中心确认指定IP。|
+|4610|[Culture Land] 登录失败。请再次登录。|
+|4611|[Culture Land] 无支付认证号码。请到CULTURE LAND生成支付认证号码后再进行支付。|
+|4612|[Culture Land] CULTURE LAND登录失败。请查正认证方法后使用。 |
+|4613|[Culture Land] 礼券号码无效。请输入正确的礼券号码。询问：1577-2111|
+|4614|[Culture Land] 礼券已使用。请到CULTURE LAND确认使用与否。询问：1577-2111|
+|4615|[Culture Land] 超出礼券注册失败次数。请与CULTURE LAND客户中心（1577-2111）联系。|
+|4616|[Culture Land] 超出1日文化礼券使用限额。请明日使用。|
+|4617|[Culture Land] 您持的 CULTURE CASH余额不足。请充值后使用。 |
+|4618|[Culture Land] 您的信息有误。请再次登录后进行支付。|
+|4619|[Culture Land] 支付金额不足。请充值CULTURE CASH后使用。|
+|4620|[Culture Land] 请在 CULTURE LAND网站进行本人认证后使用。 |
+|4621|[Culture Land] 你输入的支付认证号码有误。请查正后进行支付。 |
+|4622|[Culture Land] 会员信息有误。请重新登入后进行支付。|
+|4623|[Culture Land] 手机号码有误。请到CULTURE LAND网站确认手机号码。 |
+|4624|[Culture Land] 无支付认证号码。请在CULTURE LAND生成支付认证号码后再次进行支付。|
+|4798|[Culture Land] 连接中发生超时。|
+|4699|[Culture Land] CULTURE LAND连接失败。|
+|4700|[OK CASHBAG] OK CASHBACK连接结果失败。|
+|4701|[OK CASHBAG] 未注册请求转换的积分。|
+|4702|[OK CASHBAG] 未注册转换积分。|
+|4703|[OK CASHBAG] 超出会员转换限额。 | 
+|4704|[OK CASHBAG] 超出加盟店转换限额。|
+|4705|[OK CASHBAG] 不是服务对象卡。|
+|4706|[OK CASHBAG] 无会员积分。 |
+|4707|[OK CASHBAG] 超出折扣金额。|
+|4708|[OK CASHBAG] 超出当天最多失败次数。|
+|4709|[OK CASHBAG] 该优惠券无法使用。|
+|4710|[OK CASHBAG] 超出当月限额。|
+|4711|[OK CASHBAG] 超出使用限制次数|
+|4712|[OK CASHBAG] 超出使用限制积分。|
+|4713|[OK CASHBAG] 尚未注册会员限额。|
+|4714|[OK CASHBAG] 超出扣除限制次数。|
+|4715|[OK CASHBAG] 您已确定为注销会员。|
+|4716|[OK CASHBAG] 会员状态异常。 |
+|4717|[OK CASHBAG] 您是注销会员。|
+|4718|[OK CASHBAG] 销售金额超过500,000韩币将无法处理。 |
+|4719|[OK CASHBAG] 超出销售金额，无法处理。|
+|4720|[OK CASHBAG] 不是折扣对象会员。|
+|4721|[OK CASHBAG] 不是折扣对象。 |
+|4722|[OK CASHBAG] 输入密码错误超过三次。|
+|4723|[OK CASHBAG] 密码不一致。|
+|4724|[OK CASHBAG] 可用积分未满5000分，无法使用。|
+|4725|[OK CASHBAG] 可用积分未满50000分，将无法兑换现金。|
+|4726|[OK CASHBAG] 将出生日期设为密码，无法使用积分。|
+|4727|[OK CASHBAG] 积分不足，无法使用。|
+|4728|[OK CASHBAG] 您所持的卡超过使用有效期间，无法使用。 |
+|4729|[OK CASHBAG] 加盟店处于限制使用积分状态，无法使用。|
+|4730|[OK CASHBAG] 密码或认证号码有误。|
+|4731|[OK CASHBAG] 密码错误超过十次。 |
+|4732|[OK CASHBAG] 未经使用认可，无法使用。| 
+|4733|[OK CASHBAG] 超过购买金额，无法处理。|
+|4734|[OK CASHBAG] 密码类型未输入。|
+|4735|[OK CASHBAG] 密码和出生月日一致。|
+|4736|[OK CASHBAG] 网站密码位数有误。|
+|4737|[OK CASHBAG] 四位连续性数字有误。|
+|4738|[OK CASHBAG] 网络密码不一致。|
+|4739|[OK CASHBAG] 无网络密码。|
+|4794|[OK CASHBAG] 连接中发生超时。|
+|4795|[OK CASHBAG] 该卡不可使用。|   
+|4796|[OK CASHBAG] 该卡无法变更注册。|
+|4797|[OK CASHBAG] 该卡无法删除。|
+|4798|[OK CASHBAG] 该卡无法注册。 |
+|4799|[OK CASHBAG] OK CASHBAG 连接失败。|
+|4800|[DOTORI] Dotory 连接结果失败。|
+|4801|[DOTORI] 会员信息有误。请查正会员加入状态。 |
+|4802|[DOTORI] Dotory余额不足。|
+|4803|[DOTORI] 超过了Dotory支付限额。|
+|4804|[DOTORI] 支付金额大于预约金额，请重新支付。 |
+|4805|[DOTORI] 支付金额为负数状态。|
+|4806|[DOTORI] 该IP地址未经认可。请在网站确认IP使用许可与否。|
+|4807|[DOTORI] 该TID已预订。请与工作人员联系。|
+|4808|[DOTORI] 该ID注册于境外IP隔断服务。请与工作人员联系。|
+|4809|[DOTORI] 该手机可能是被盗手机。请与工作人员联系。|
+|4810|[DOTORI] 可能是被盗的Dotory礼物。请与工作人员联系。|
+|4897|[DOTORI] 连接Dotory中发生超时。|
+|4898|[DOTORI] 短信发送失败。请与工作人员联系。|
+|4899|[DOTORI] Dotory连接失败。|
+|4900|ECG 连接结果失败。|
+|4999|ECG 连接失败。|
+|5000|[T-money] T-money 连接结果失败。|
+|5001|[T-money] 您的终端设备里的USIM片，无法使用移动T-money。|
+|5002|[T-money] 如果无法查询T-money余额，请通过移动T-money服务确认。|
+|5003|[T-money] 因网络问题等支付失败。请重新进行支付。|
+|5004|[T-money] 您的移动T-money版本为旧版，无法进行支付。请升级T-money App后使用。|
+|5005|[T-money] 您的移动T-money余额不足。请查证后使用。|
+|5006|[T-money] 无交易记录。|
+|5007|[T-money] 支付失败。|
+|5098|[T-money] 连接中发生超时。|
+|5099|[T-money] T-money连接失败。|
+|5199|OCG连接失败。|
+|5200|Paypin支付失败。|
+|5300|无法查询T会员卡积分。请与114客户中心联系。|
+|5301|超过T会员卡有效期间。请与114客户中心联系。|
+|5302|超出T会员卡积分限额，无法使用。|
+|5303|超出T会员卡积分使用次数，无法使用。|
+|5304|您所输入的出生年月日及性别与T会员信息不一致。|
+|5397|连接T会员中发生超时。 |
+|5398|T会员卡支付金额无效。|
+|5401|Inicis用户认证失败。|
+|5402|Inicis支付信息保存失败。|
+|5403|ISP billing key 发放失败。|
+|5404|信用卡支付TID无效。|
+|5405|信用卡支付金额无效。|
+|5406|信用卡支付失败。|
+|5407|Inicis连接失败。|  
 
-**Urgent Notice Message**
+**关于紧急通知的信息**
 
-|Result Code|Result Message|
+|结果码|结果信息|
 |:-----:|-----|
-|9001|Urgent notice message is passed (ex: The server is under maintenance until 12:00. Please try it out later.)|
+|9001|紧急通知信息传送（如：正在进行服务检查，直到晚上12点。请稍后使用。）|
 
-**User Cancellation & Others**
+**关于使用者取消及其他信息**
 
-|Result Code|Result Message|
+|结果码|结果信息|
 |:-----:|-----|
-|9000|Encrypted data is incorrect.|
-|9100|Purchase is cancelled.|
-|9113|e-Receipt data is not valid.|
-|9114|Failed to generate e-Receipt data|
-|9115|Failed to generate original receipt data|
-|9116|The receipt does not match the purchased product information.|
+|9000|加密数据有误|
+|9100|购买取消完毕。|
+|9113|电子发票数据无效。|
+|9114|电子发票数据生成失败。|
+|9115|发票数据原文生成失败。|
+|9116|该发票与商品信息不一致。|
 
-## Status Result Code & Message of Inquiry Response
+## 查询回应状态结果码及信息
+
+**request_purchase_history方法 **
 
 
-**request_purchase_history Method**
-
-
-|Result Code|Result Message|Remarks|
+|结果码|结果信息|备注|
 |:-----:|-----|-----|
-|PH00|Item authentication succeeded.|Success|
-|PH01|Item purchase history does not exist.|Failure|
-|PH02|The use period expired. Repurchase is required for contined use.|Failure|
-|PH03|The test is not available since the product is not set up.|Failure|
+|PH00|道具认证成功|成功|
+|PH01|无道具购买记录。|失败|
+|PH02|使用期间已到期。如果要继续使用，请再次购买后使用。|失败|
+|PH03|由于商品未设定，不可测试。|失败|
 
  
-**change_product_properties - cancel_subscription Method**
+**change_product_properties - cancel_subscription方法**
 
-|Result Code|Result Message|Remarks|
+|结果码|结果信息|备注|
 |:-----:|-----|-----|
-|CS00|The monthly auto renewable subscription is successfully cancelled.|Success|
-|CS01|Failed to cancel the automatic payment additional service.|Failure|
-|CS02|Failed to cancel the purchase history of monthly automatic payment.|Failure|
-|CS03|Failed to transfer the purchase history of monthly automatic payment.|Failure|
-|CS04|It was already cancelled.|Failure|
-|CS05|The purchase history of automatic payment service does not exist.|Failure|
-|CS06|Failed to refund. Please contact the person in charge.|Failure|
-|CS07|The product was already refunded.|Failure|
+|CS00|包月自动支付商品取消处理成功。|成功|
+|CS01|自动支付附加服务取消处理失败。|失败|
+|CS02|包月自动支付购买记录取消处理失败。|失败|
+|CS03|包月自动支付购买记录取消信息传送失败。|失败|
+|CS04|已取消处理。|失败|
+|CS05|无自动支付服务购买记录。|失败|
+|CS06|退款处理失败。请与工作人员联系。|失败|
+|CS07|该商品退款完毕。|失败|
 
 
-**change_product_properties - subtract_points Method**
+**change_product_properties - subtract_points方法**
 
-|Result Code|Result Message|Remarks|
+|结果码|结果信息|备注|
 |:-----:|-----|-----|
-|SP00|The deduction of the item is successfully requested.|Success|
-|SP01|The remaining number of products is 0|Failure|
-|SP02|The item purchase history does not exist.|Failure|
+|SP00|道具扣除请求成功。|成功|
+|SP01|剩余商品数量为0。|失败|
+|SP02|无道具购买记录。|失败|
 
 <br>
 
-## onError Error Code & Message
+## onError错误码及信息
 
 > void onError(String rid, String errcode, String errmsg);
 
-This defines the error codes and messages passed via the RequestCallback.onError call parameter that is called when an error occurs. 
-This value intends to infer a problem that is created by the system status. It is not defined for the purpose of exposing the user. As for some errors that request the exposure of user, the SDK directly exposes when the screen is occupied.
+发生错误时呼叫的RequestCallback.onError回调参数，其错误代码和信息如下。
+为了应对因各种系统问题而拟定的推算值。这并不是为用户限制而拟定的。有些错误若有必要为用户显示的话，SDK直接显示。
 
 
-|Error Code|Message|Description|
+|错误码|信息|说明|
 |:-----:|-----|-----|
-|-1|error (command fail)<br>error (pay fail)<br>error (request convert fail)|This indicates a tansient error.(ex: server connection failure, connection timed out, urgent notice, etc.) |
-|-2|error (Login fail)|If an error occurs during the login process|
-|-3|error (purchase)|If an error occurs during the authentication process for purchase|
-|-4|error (Login is required)|If an explicit Foreground login is needed|
-|-1000|error (permission)<br> ONE store service doesn't have permission|If permission is needed for processing requests|
-|-1001|Service has not allowed|If a binay authentication failed|
-|-1002|Service not response|If the module connection timed out|
-|-1003|Service disconnect|If the module connection is suspended|
-|-1004|In Progress|If requests are received while processing the requests|
-|-3000|ONE store service is not installed|If the proper version of the module has not been installed|
-|-3001|ONE store service install is not allowed by user|If the user does not allow the installation of the proper version of the module|
-|-3002|Trying to install ONE store service|The installation of the proper version of the module is attempted|
-|-5000|not defined|If an error occurs during the abnormal drive|
+|-1|error (command fail)<br>error (pay fail)<br>error (request convert fail)|暂时性错误
+（比如，服务器连接失败，超过连接时间，紧急通知等）
+ |
+|-2|error (Login fail)|登录时出错|
+|-3|error (purchase)|购买认证过程中出错|
+|-4|error (Login is required)|有必要名目上登录于Foreground|
+|-1000|error (permission)<br> ONE store service doesn't have permission|为请求处理需要权限|
+|-1001|Service has not allowed|Binary认证失败|
+|-1002|Service not response|客户端连接超时|
+|-1003|Service disconnect|与客户端连接中断|
+|-1004|In Progress|在处理请求中，再进行请求|
+|-3000|ONE store service is not installed|尚未安装合适的客户端版本|
+|-3001|ONE store service install is not allowed by user|用户尚未允许安装合适的客户端版本|
+|-3002|Trying to install ONE store service|正在尝试安装合适的版本|
+|-5000|not defined|在非正常的操作中出错|
 
