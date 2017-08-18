@@ -1,12 +1,14 @@
-# Result Code & Message
+# 结果码及信息
 
-## Return Value of Request Method
+## 请求方法返回值
 
-As a new SDK (v16.xx.xx) is distributed, a new API is added. The new API uses a string as the return value of the request method while the existing API returns the Bundle. Both the new and existing APIs only provide the request identifier as key information.
+随着新版SDK（v16.xx.xx）的发布，新增了API。
+新增API的请求方法返回String。相反已有的API返回Bundle。已有的API和新增API都只提供请求标识符。
 
-**String Return**
 
-This returns a request identifier comprised of an Integer. The corresponding value is included and passed in the result. 
+**String 返回**
+
+返回以Integer组成的请求标识符。传送结果时包含着相应值。
 
 ```{java}
 
@@ -14,16 +16,16 @@ String requestId = mPlugin.sendCommandCheckPurchasability(mRequestCallbackImpl, 
 
 ```
 
-**Bundle Return**
+**Bundle 返回**
 
-This returns the Bundle, including an Integer-type request identifier. In case of SUCCESS, the content below is included in the bundle. In case of FAILURE, null is passed. The value in the Bundle can be obtained using each key. 
+返回包括以Integer形式请求标识符的Bundle。取得成功时，Bundle里所包含的内容如下。如果遭到失败则传送null。Bundle值是通过各Key来取得。
 
-Bundle Result Code & Message
+Bundle 结果码及信息
 
 
-|Result Code|Result Message|Remarks|
+|结果码|结果信息|备注|
 |:-----:|-----|-----|
-|0   |Request success| Request success|
+|0   |Request success| 请求成功|
 
 ```{java}
 
@@ -34,173 +36,172 @@ String requestId = bundle.getString(IapPlugin.EXTRA_REQUEST_ID);
 
 <br>
 
-## onResponse Result Code & Message
+## onResponse 结果码及信息
 
-**Related to Inquiry & Payment**
+**关于查询和支付**
 > void onResponse(Response response)
 >
 > void onResponse(IapResponse response)
 
-**Related to e-Receipt Verification**
+**关于电子发票验证**
 >void onResponse(VerifyReceipt result);
 
 
 
-This defines the result code and message passed by the IAP server. If the SDK occupies the screen, directly expose some of the result codes and messages in the SDK. The chart below describes all the information that can be delivered.
+来自于IAP服务器的结果码及信息。如果占据着SDK的页面，部分结果码与信息将直接显示。下面内容记述了所有信息。
 
+**成功代码** 
 
-**Success** 
-
-|Result Code|Result Message|Remarks|
+|结果码|结果信息|备注|
 |:-----:|-----|-----|
-|0000|The item is successfully checked.|request_product_info|
-|0000|The item verification is successful requested.|request_purchase_history|
-|0000|The purchase availability inquiry is successfully requested.|check_purchasability|
-|0000|The monthly auto renewable subscription is successfully cancelled.|change_product_properties - cancel_subscription|
-|0000|The deduction of the item is successfully requested.|change_product_properties - subtract_points|
+|0000|已成功查询道具|request_product_info|
+|0000|已成功请求验证道具。|request_purchase_history|
+|0000|已成功请求确认是否可购买。|check_purchasability|
+|0000|已成功取消包月自动支付商品。|change_product_properties - cancel_subscription|
+|0000|已成功请求扣除道具。|change_product_properties - subtract_points|
 
-**Validity Error Code**
+**有效性错误代码**
 
-|Result Code|Result Message|
+|结果码|结果信息|
 |:-----:|-----|
-|1000|The required parameters are insufficient.|
-|1001|The request is undefined|
-|1002|The required parameter of APPID does not exist.|
-|1003|The required parameter of PRODUCTID does not exist.|
-|1004|The required parameter of API_VERSION does not exist.|   
-|1005|The required parameter of IDENTIFIER does not exist.|
-|1006|The required parameter of MDN does not exist.|
-|1007|The required parameter of CARRIER does not exist.|
-|1008|The required parameter of NETWORK_TYPE does not exist.|
-|1009|The required parameter of UACD does not exist.|
-|1010|The required parameter of IMEI does not exist.|
-|1011|The required parameter of PARAM ACTION does not exist.|
-|1012|The required parameter of MODEL does not exist.|
-|1013|The length of Filter req_date is not valid.|
-|1014|The data of Filter req_date is not valid.|
-|1015|The length of Filter product_price is not valid.|
-|1016|The data of Filter product_price is not valid.|
-|1017|The requestJSON format is not valid.|
-|1027|The required parameter of T-Membership card number does not exist.|
-|1028|The MDN is not valid.|
-|1029|The Month is not valid.|
+|1000|必选参数不足。|
+|1001|无定义的请求。|
+|1002|无必选参数APPID。|
+|1003|无必选参数PRODUCTID。|
+|1004|无必选参数API_VERSION。|   
+|1005|无必选参数IDENTIFIER。|
+|1006|无必选参数MDN。|
+|1007|无必选参数CARRIER。|
+|1008|无必选参数NETWORK_TYPE。|
+|1009|无必选参数UACD。|
+|1010|无必选参数 IMEI。|
+|1011|无必选参数PARAM ACTION。|
+|1012|无必选参数 MODEL。|
+|1013|Filter req_date长度无效。|
+|1014|Filter req_date数据无效。|
+|1015|Filter product_price长度无效。|
+|1016|Filter product_price数据无效。|
+|1017|请求JSON格式无效。|
+|1027|无必选参数T会员卡号码。|
+|1028|不是有效的MDN。|
+|1029|不是有效的MONTH。|
 
-**User Authentication Error Code**
+**使用者认证错误代码**
 
-|Result Code|Result Message|
+|结果码|结果信息|
 |:-----:|-----|
-|2001|You don’t have a SK Telecom membership. Please sign up and try it out.|
-|2002|If you use a prepaid mobile phone (prepaid service, or PPS), you are not allowed to pay information charges.|
-|2003|Your device is suspended.|
-|2004|You don’t have a T-store membership. Please sign up and try it out.|
-|2005|You have not consented to the collection of personal information.|
-|2006|This test device is not registered in the developer POC. Please register and try it out.|
-|2007|Your consent to the collection of personal information is saved.|
-|2008|You have failed to consent to the collection of personal information. Please contact the person in charge.|
-|2009|You have already consented to the collection of personal information.|
-|2010|Your T-store membership authentication failed.| 
-|2011|This product is not available for those under the age of 19.|
-|2012|It is available after the real name authentication.|
-|2013|It is available after the legal representative’s consent.|
-|2014|This device cannot be supported.|
-|2100|You have already subscribed to the service.|
-|2101|You are already signed-up for the service|
-|2102|This device cannot be registered.|
-|2013|The line cannot be purchased.|
-|2016|The SKT customer authentication failed.|
-|2107|You failed to sign up for T-store membership. Please contact the person in charge.|
+|2001|您不是SK通信的会员。请加入会员后使用。|
+|2002|使用预付费手机（PPS）的客户不能支付信息使用费。|
+|2003|您的终端设备正处于停机状态。|
+|2004|您不是T商店会员。请加入后使用。|
+|2005|您未同意个人信息采集条款。|
+|2006|您的终端设备尚未注册开发者平台。请注册后使用。|
+|2007|已保存个人信息采集同意与否。|
+|2008|个人信息采集同意流程失败。请与工作人员联系。|
+|2009|您已同意个人信息采集。|
+|2010|T商店会员认证失败。| 
+|2011|未满19岁的人群不得使用该商品。|
+|2012|请通过实名认证后使用。|
+|2013|请获得法定监护人同意后使用。|
+|2014|终端设备无法使用。|
+|2100|您已注册该服务。|
+|2101|您是准加入状态的用户。|
+|2102|该终端设备无法注册。|
+|2013|在当前网络状态下无法购买。|
+|2016|SK通信客户认证失败。|
+|2107|T商店会员加入失败。请与工作人员联系。|
 
-**Purchase Check Failure Error**
+**购买失败错误**
 
-|Result Code|Result Message|
+|结果码|结果信息|
 |:-----:|-----|
-|3001|The item purchase history does not exist.|
-|3002|No product is checked.|
-|3003|The product purchase history does not exist.|
-|3101|Currently, the purchase is not available with the partial payment version. Please try it out after the version upgrade.|
-|3102|Your purchase is blocked.|
-|3103|Your device information is not valid. (inconsistent with IMEI)|
-|3104|Your device information is not valid. (inconsistent with SIM)|
-|3105|Failed to check ICAS membership information.|
-|3106|Your device information is not valid. (inconsistent with UACD)|
-|3107|An error occurred while checking the T-store membership status. Please try it out again later.|
-|3108|This product is not ‘Published’, and payment is not available.|
-|3109|An error occurred while checking the publishing status. Please try it out again later.|
-|3110|This device does not support the partial payment.|
-|3111|You are using the non-consumable In-App. Please purchase it again when the use period expires.|
-|3112|You are using the subscription. Please purchase it again when the use period expires.|
-|3113|Your trial version In-App purchase history exists.|
-|3114|An error occurred while checking the purchase availability of the trial version In-App. Please try it out again later.|
-|3115|This monthly auto renewable subscription is available only for SKT’s customers.|
-|3116|It is not available to purchase two or more monthly auto renewable subscriptions in the same App.|
-|3117|You are using the auto renewal subscription. Please purchase it again when the use period expires.|
-|3118|You have cancelled this product. You can re-purchase it in the next month after the month of cancellation.|
-|3119|The usage limit of KRW500K per product is exceeded. Please try it out in the next month.|
-|3120|The monthly usage limit of KRW500K per App is exceeded. Please try it out in the next month.|
-|3121|The monthly usage limit of KRW500K is exceeded. Please try it out in the next month.|
-|3122|The usage limit of the rate plan is exceeded. For more inquiry, please contact the customer center.|
-|3123|This product is in review.|
-|3124|The test is not available since the product is not set up.|
-|3125|Your monthly auto renewable subscription will expire. Thank you for using our service.|
-|3126|Payment cannot be made with the test phone.|
-|3127|The monthly auto renewable subscription that you purchased is cancelled.|
-|3132|Mobile payment is not available. Please try other payment method of T-store.|
-|3133|Mobile payment is not available. For more inquiry, please contact the MVNO customer center (114).|
-|3201|The deferred payment amount is not valid.|
-|3202|The payment is not valid. Please try again.|
-|3203|Only individual customers are allowed to purchase the monthly auto renewable subscription.|
-|3204|T-cash payment amount is not valid.|
-|3205|DOTORI payment amount is not valid.|
-|3206|OK CASHBAG payment amount is not valid.|
-|3207|Culture Land payment amount is not valid.|
-|3208|Culture Land payment amount is not valid.|
-|3209|PayPin amount is not valid.|
-|3210|Transaction TID does not exist. Please try new payment.|
-|3211|This is a completed transaction.|
+|3001|无道具购买记录。|
+|3002|无查询商品。|
+|3003|无商品购买记录。|
+|3101|使用部分收费版本不可进行购买。请升级版本后使用。|
+|3102|您处于限购状态。|
+|3103|您的终端设备信息无效。（IMEI不一致）|
+|3104|您的终端设备信息无效。（SIM不一致）|
+|3105|ICAS会员信息查询失败。|
+|3106|您的终端设备信息无效。（UACD不一致）|
+|3107|T商店会员状态查询流程出错。请稍后使用。|
+|3108|该商品不是销售中商品，无法进行支付。|
+|3109|销售状态查询中出错。请稍后使用。|
+|3110|该终端设备不支持部分收费模式。|
+|3111|您正在使用永久性单项商品。请到期后使用。|
+|3112|您正在使用期间性商品。 请到期后再购买。|
+|3113|您有正版切换商品购买记录。|
+|3114|正版购买与否查询流程出错。请稍后使用。|
+|3115|该包月自动支付商品，只提供给SK通信用户。|
+|3116|一个移动应用中，不可购买两个以上包月自动支付商品。|
+|3117|您正在使用自动支付商品。 请到期后再购买。|
+|3118|该商品已被您取消，以取消当月为准，下月才可重新购买。|
+|3119|已超过单个商品的限额50万韩币。请于下月使用。|
+|3120|已超过单个应用的每月限额50万韩币。请于下月使用。|
+|3121|已超过每月限额50万韩币。请于下月使用。|
+|3122|已超过您的套餐限额。详情请与客户中心联系。|
+|3123|该商品正处于审核中。|
+|3124|由于未设定商品，无法测试。|
+|3125|您使用的包月自动支付商品服务即将到期。谢谢您的使用。|
+|3126|测试用手机无法支付。|
+|3127|已取消包月自动支付商品。|
+|3132|无法操作手机支付。请使用T商店中其他支付手段。|
+|3133|无法操作手机支付。详情请与MVNO客户中心（114）联系。|
+|3201|后付支付金额无效。|
+|3202|支付无效。请重新操作。|
+|3203|包月自动支付商品只限个人客户购买。|
+|3204|T币支付金额无效。|
+|3205|Dotory 支付金额无效。|
+|3206|OK cashback支付金额无效。|
+|3207|CULTURE LAND 支付金额无效。|
+|3208|CULTURE LAND 支付金额无效。|
+|3209|PayPin金额无效。|
+|3210|无交易TID。请重新操作。|
+|3211|交易已经完毕。|
 
-**Error Related to Connecting with External System*
+**有关外界连接系统的错误**
 
-|Result Code|Result Message|
+|结果码|结果信息。|
 |:-----:|-----|
-|4100|UAPS connection result is Failure.|
-|4199|UAPS connection failed.|
-|4200|IDP connection result is Failure.|
-|4299|IDP connection failed.|
-|4300|T-store connection result is Failure.Please contact the person in charge.|
-|4301|[T-STORE]The cash cancellation failed.|
-|4302|[T-STORE]The cash usage history does not exist.|
-|4303|[T-STORE]It was already cancelled.|
-|4304|[T-STORE]Cancellation request point error occurs.|
-|4305|[T-STORE]Authentication failure (authentication code error) occurs.|
-|4306|[T-STORE]The account balance is negative.|
-|4307|[T-STORE]The cash deduction failed.|
-|4308|[T-STORE]]It is not available to check your consent to the use of SKT telecommunications billing service.|
-|4309|[T-STORE]You are not allowed to consent to the use of SKT telecommunications billing service.|
-|4310|CMS connection failed.|
-|4398|[T-STORE] Time-out occurs during connection.|
-|4399|[T-STORE]T- store connection failed.|
-|4499|ICAS connection result is Failure.|
-|4500|[Danal] Danal connection result is Failure.|
-|4501|[Danal] Please enter a correct mobile operator, mobile phone number and Resident Registration Number (RRN).|
-|4502|[Danal] The Resident Registration Number (RRN) does not match. Please check if it is the RRN of the mobile phone subscriber.|
-|4503|[Danal] This mobile phone number is registered as suspended.|
-|4504|[Danal] This mobile phone number is closed.|
-|4505|[Danal] It is not available to use the corporate mobile phone.|
-|4506|[Danal] The service is not available due to unpaid telecommunications charges.|
-|4507|[Danal] The payment amount is exceeded. The amount available to you is KRW {xxxxx} (please check the amount used).|
-|4508|[Danal] This mobile phone number is registered as temporarily suspended in the mobile operator.|
-|4509|[Danal] You have requested the mobile operator to block micropayments with this number. Please contact your mobile operator.|
-|4510|[Danal] A one-time payment limit is exceeded. [Danal customer center: 1566-3355]|
-|4511|[Danal] It is not available for minors (under the age of 20. However, it is available for those aged between 19 and 20 with the consent of the legal guardian). |
-|4512|[Danal] You are not allowed to use mobile phones with prepaid plans.|
-|4513|[Danal] Less than 60 days have passed since subscription. Usage limit: KRW10K/ month|
-|4514|[Danal] It is possible to illegally copy this device. You can use the service after confirming your identification with the mobile operator. Please conact the mobile operator.|
-|4515|[Danal] You are not allowed to use mobile payment in this site. Please contact Danal customer center: 1566- 3355.|
-|4516|[Danal] Less than 180 days have passed since subscription.|
-|4517|[Danal] Micropayments are blocked at your request. Please contact the mobile operator if you want to cancel the block.|
-|4518|[Danal] This month’s mobile payment limit is exceeded. Please contact our customer center (1566-3355).|
-|4519|[Danal] Micropayments are not available to those whose subscription period has been less than 3 days since subscription (or the change of name).|
-|4520|[Danal] You have requested to block automatic payment with this mobile phone number. Please contact the mobile operator. |
+|4100|UAPS连接结果失败。|
+|4199|UAPS连接失败。|
+|4200|IDP连接结果失败。|
+|4299|IDP连接失败。|
+|4300|T商店连接结果失败。请与工作人员联系。|
+|4301|[T-STORE] T币取消失败。|
+|4302|[T-STORE] 无T币使用记录。|
+|4303|[T-STORE] 已经取消。|
+|4304|[T-STORE] 请求取消的积分有误。|
+|4305|[T-STORE] 认证失败。（认证码错误）|
+|4306|[T-STORE] 余额不足。|
+|4307|[T-STORE] 扣除T币失败。|
+|4308|[T-STORE]] 您无法查询SK通信公司通信计费服务使用同意。|
+|4309|[T-STORE] 您无法加入SK通信公司通信计费服务使用同意。|
+|4310|CMS 连接失败。|
+|4398|[T-STORE] 连接中超时。|
+|4399|[T-STORE] T-STORE连接失败。 |
+|4499|ICAS 连接结果失败。|
+|4500|[Danal] Danal连接结果失败。|
+|4501|[Danal] 请再次输入移动通信公司、手机号码、身份证件号码。|
+|4502|[Danal] 身份证件号码不一致，请查正是否是开通手机时的身份证件号码|
+|4503|[Danal] 您的手机号码正处于停机状态。|
+|4504|[Danal] 您的手机号码已被取消。|
+|4505|[Danal] 法人手机无法使用该服务。|
+|4506|[Danal] 未支付通信费，无法利用该服务。|
+|4507|[Danal] 支付超额。您可使用的金额为:{xxxxx}元。（请确认使用金额。）|
+|4508|[Danal] 您的手机号码被移动通信公司转换为临时停机状态|
+|4509|[Danal] 您的手机号码已经申请停止小额支付服务。请向移动通信公司询问。|
+|4510|[Danal] 超出一次支付限额。【Danal客户中心：1566-3355】|
+|4511|[Danal] 未成年者（20岁以下）无法使用。（但19岁以上20岁以下用户取得法定监护人同意后可以使用。） |
+|4512|[Danal] 使用预付套餐的手机无法使用该服务。|
+|4513|[Danal] 加入后未满60天。使用限额为1万/月。|
+|4514|[Danal] 您的终端设备可非法复制，于通信公司通过本人验证后才可使用。请与移动通信公司联系。|
+|4515|[Danal] 您无法在本网站使用手机支付服务。请与Danal客户中心1566- 3355联系。|
+|4516|[Danal] 加入后未满180天。|
+|4517|[Danal] 您已经申请停止小额支付服务。要解除停止服务，请与通信公司联系。|
+|4518|[Danal] 已经超出本月手机支付限额。 请与Danal客户中心1566- 3355联系。|
+|4519|[Danal] 加入（转让名义）后未满3天，无法进行小额支付。|
+|4520|[Danal] 您的手机号码已申请停止自动支付服务。请与移动通信公司联系。|
 |4521|[Danal] This month’s mobile payment limit is exceeded. Please contact our customer center (1566-3355).|
 |4522|[Danal] The mobile operator’s policy does not allow you to use automatic payment. |
 |4523|[Danal] The mobile operator’s policy does not allow you to use micropayments. |
