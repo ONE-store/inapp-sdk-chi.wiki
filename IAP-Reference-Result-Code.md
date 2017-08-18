@@ -393,9 +393,7 @@ String requestId = bundle.getString(IapPlugin.EXTRA_REQUEST_ID);
 
 |错误码|信息|说明|
 |:-----:|-----|-----|
-|-1|error (command fail)<br>error (pay fail)<br>error (request convert fail)|暂时性错误
-（比如，服务器连接失败，超过连接时间，紧急通知等）
- |
+|-1|error (command fail)<br>error (pay fail)<br>error (request convert fail)|暂时性错误（比如，服务器连接失败，超过连接时间，紧急通知等）|
 |-2|error (Login fail)|登录时出错|
 |-3|error (purchase)|购买认证过程中出错|
 |-4|error (Login is required)|有必要名目上登录于Foreground|
