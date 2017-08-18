@@ -7,4 +7,4 @@
   * [IAP开发_SDK引用](./IAP-SDK-Reference)
   * [IAP开发_服务器API引用](./IAP-Reference-Server-API)
   * [IAP开发_结果码引用](./IAP-Reference-Result-Code)
-  * [IAP Sample Specification](./IAP-Sample-Specification)
+  * [IAP开发_请求及回应案例](./IAP-Sample-Specification)
