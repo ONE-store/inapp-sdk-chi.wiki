@@ -49,7 +49,7 @@
 >* 下图中请求支付以及回应时其参数（Parameter）只标示必要的信息
 >* 如果正常接收了来自SDK的回应，如下图显示，部分值（第3项，最低要求）需要传输至应用的服务器进行处理
 
- ! 【图1】SDK请求支付处理过程(http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic1-201704.jpg)
+![【图1】. SDK请求支付处理过程름](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic1-201704.jpg)
 
 【图1】SDK请求支付处理过程
 
