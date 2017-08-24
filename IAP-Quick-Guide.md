@@ -58,7 +58,7 @@
 >* 상세참고 : [sendPaymentRequest](https://github.com/ONE-store/inapp-sdk/wiki/IAP-SDK-Reference#1-sendpaymentrequest-1)
 >* 요청 Parameter별 분석
 
-|Parameter|Type|필수|설명| 
+|Parameter|Type|必要|说明| 
 |:-----:|:-----:|:-----:|-----|
 |appId |string|O|- 在开发者平台中创建发行的APP的ID<br />-十位数固定值（以“OA”开头<br />ex) OA00001234|
 |pId |string|O|- 개발자센터에서 생성&발행되는 app 내부 상품(product)의 id값<br />- 10자리 고정값<br />ex) 0900001234(‘09’ 혹은 ‘00’으로 시작)|
