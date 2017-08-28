@@ -87,14 +87,14 @@
 
 >* 分析各个回应参数的内容
 
-|Parameter|Type|필수|설명| 
+|Parameter|Type|必要|说明| 
 |:-----:|:-----:|:-----:|-----|
-|code|string|O|- 결제 진행 상태값으로 결제 성공시 ‘0000’<br />- ‘0000’을 제외한 응답값은 결제 실패로 처리해도 무방<br />- 권장 : 개발사 서버(DB)상 저장 관리 필요|
-|txid|string|O|- 원스토어에서 발행하는 결제의 고유ID값<br />- 성공처리된 결제건의 경우 개발자센터의 정산 화면에서도 확인가능 <br />- 정산, 대사작업, VOC 처리 등 운영 업무에 활용됨<br />- 필수 : 개발사 서버상 저장 관리 필요| 
-|receipt|string|O|- 결제시 발행되는 결제의 전자영수증(전자서명) 값으로 결제 데이터 변조 등 부정결제 여부 확인에 사용<br />- 결제건별 전자영수증 데이터 값의 크기는 5K byte 내외<br />- 강력 권고 : 해당값 자체를 저장관리 및 반복 호출되어서는 안됨| 
-|product|string|O|- 결제시의 상품 정보<br />- 권장 : 실제 개발사에서 인지하는 상품ID와 가격이 일치하는지 확인| 
+|code|string|O|- 支付处里状态值，支付成功时为“0000”<br />- 除了“0000”以外的回应值，可视为支付失败<br />- 建议：需在开发商服务器（DB）中保存管理|
+|txid|string|O|-ONE商店发行的支付固有ID<br />-支付成功的款项，可以至开发者平台结算页面确认 <br />- 可用于结算、核对、客户管理处理等运营业务<br />- 必要：需在开发商服务器中保存管理| 
+|receipt|string|O|-支付时发行的电子发票（电子签名）值，可用于确认支付数据伪造等违法支付与否<br />-各个支付项目的电子发票数据值为5K byte以内<br />-强力建议：不可保存管理相应值本身，并不可反复呼叫| 
+|product|string|O|- 支付时商品信息<br />- 建议：确认与实际开发商认知的商品ID价格一致与否| 
 
->* 응답코드값 참고 : [AP Reference Result Code](https://github.com/ONE-store/inapp-sdk/wiki/IAP-Reference-Result-Code)
+>* 回应代码值参见 : [AP Reference Result Code](https://github.com/ONE-store/inapp-sdk/wiki/IAP-Reference-Result-Code)
 
 
 * 실질적 결제 처리 흐름
