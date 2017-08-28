@@ -54,9 +54,9 @@
 【图1】SDK请求支付处理过程
 
 
-* 결제 요청시 (SDK 에서 제공하는) IapPlugin.sendPaymentRequest API를 호출
->* 상세참고 : [sendPaymentRequest](https://github.com/ONE-store/inapp-sdk/wiki/IAP-SDK-Reference#1-sendpaymentrequest-1)
->* 요청 Parameter별 분석
+* 支付请求（SDK提供）时，呼叫IapPlugin.sendPaymentRequest API
+>* 详见 : [sendPaymentRequest](https://github.com/ONE-store/inapp-sdk/wiki/IAP-SDK-Reference#1-sendpaymentrequest-1)
+>* 分析各个请求参数（Parameter）的内容
 
 |Parameter|Type| 必要 | 说明 | 
 |:-----:|:-----:|:-----:|-----|
@@ -85,7 +85,7 @@
 }
 ```
 
->* 주요 응답 Parameter별 분석
+>* 分析各个回应参数的内容
 
 |Parameter|Type|필수|설명| 
 |:-----:|:-----:|:-----:|-----|
