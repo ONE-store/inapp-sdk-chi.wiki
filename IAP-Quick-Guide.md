@@ -97,43 +97,42 @@
 >* 回应代码值参见 : [AP Reference Result Code](https://github.com/ONE-store/inapp-sdk/wiki/IAP-Reference-Result-Code)
 
 
-* 실질적 결제 처리 흐름
->* [그림1]의 흐름과 비교하여 개발사의 App에서 구매요청 발생시 SDK의 결제 API의 호출이 아닌 개발사의 서버(YourServer)에 사용자의 결제 요청 내용을 전송
->* 개발사의 서버에서는 User가 요청한 상품의 구매가능 여부, User 계정 상태 등을 확인하여 개발사 자체적인 구매 Transaction을 생성
+* 实际支付处理流程
+>* 相较于【图1】，在开发商的APP中发生购买请求时，向开发商的服务器（YourServer）发送支付请求内容
+>* 开发商服务器先确认用户所请求的商品购买与否、用户账号状态等后，生成开发商自己的购买业务
 
-![그림2. 실질적 결제 요청 흐름](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic2-201704.jpg)
+![图2. 实际支付请求流程](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic2-201704.jpg)
 
-[그림2] 실질적 결제 요청 흐름
+【图2】实际支付请求流程
 
+>* 购买业务 有可能以如下值组成（有必要在开发商DB中保存管理）
+>>* TID : 开发商发行的唯一购买ID
+>>* 用户（玩家 ）ID : 开发商所管理的用户ID
+>>* 商品ID: 由PLD或为开发商所管理的商品ID
+>>* 其他：销售时临时设置的商品名称或价格
 
->* 구매 Transaction의 내용은 아래의 값 들로 구성될 수 있음(개발사DB에서 저장 관리 필요)
->>* TID : 개발사에서 발행하는 unique한 구매 ID
->>* User(Payer) ID : 개발사에서 관리하는 사용자 ID
->>* 상품 ID : pId나 혹은 개발사에서 관리하는 상품 ID
->>* 기타 : 판매시 일시적으로 설정된 상품명이나 가격
-
-* 주의사항
->* 결제 진행중 단말 자체의 문제(리소스 부족, 네트워크 이슈 등)로 결제 결과를 SDK로 부터 전달 받지 못하는 상황이 발생할 수 있음
->>* 선택적으로 SDK의 구매이력 조회, Server API인 TID 구매이력 조회 등을 활용하여 상품 활성화(지급, 배송)를 위한 복구 로직의 개발이 요구됨 
->* 상품ID(PID) 별로 환경에 따라 판매가능 상태가 별도로 관리되어, 상용환경에서 판매가능 상태가 아닌경우 결제가 제한됨
-
-
-# SDK : 주문 조회 등 API 연동
-* SDK는 결제와 관련된 추가 API를 제공하며, 앱(단말)상에서도 SDK의 API를 이용하여 최종의 결제 상태를 조회할 수 있음
-* 관련 링크
->* 제공 API 형식 : [sendCommandRequest](https://github.com/ONE-store/inapp-sdk/wiki/IAP-SDK-Reference#2-sendcommandrequest)
->* 구매이력 API : [request_purchase_history](https://github.com/ONE-store/inapp-sdk/wiki/IAP-Sample-Specification#request_purchase_history)
-* 권고 Flow
->* 결제 진행중 사용자 단말의 비정상적 종료로 결제 결과(response)를 받지 못한 경우 사용자 단말의 App에 아이템 미지급(비활성화) 상태가 발생 가능
->* 앱 종료후 재시작 시점에 (SDK에서 제공하는) IapPlugin.sendCommandPurchaseHistory API를 호출하여 상품ID별 구매이력 취득후, 개발사의 Billing 서버의 구매 이력과 비교하여 미지급 상품에 대한 지급 보정 가능
-
-![그림3.단말(SDK)를 통한 결제 이력 조회](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic3-201704.jpg)
-
-[그림3] 단말(SDK)를 통한 결제 이력 조회
+* 注意事项
+>* 支付过程中，若有终端本身问题（资源不足或网络问题等），有可能无法获得SDK的支付结果
+>>* 有必要利用筛选性查询SDK购买记录、 作为服务端 API的TID购买记录查询功能等开发修复逻辑以激活（发放、配送）商品。
+>* 可根据所处环境及商品的ID分别管理销售状态，在商用环境下，如果出于无法销售的状态，将限制支付。
 
 
-* 요청 Parameter
->* AppID를 기준으로 전체 구매 이력 조회 가능 (개별 상품별로도 조회가능)
+# DK : 订单查询等API连接
+* SDK将提供与支付相关的附加API信息，在应用（终端）中可以利用SDK的API查询最终支付情况。
+* 相关链接
+>* API格式 : [sendCommandRequest](https://github.com/ONE-store/inapp-sdk/wiki/IAP-SDK-Reference#2-sendcommandrequest)
+>* 购买记录API : [request_purchase_history](https://github.com/ONE-store/inapp-sdk/wiki/IAP-Sample-Specification#request_purchase_history)
+* 建议流程如下
+>* 用户在支付进行中，由于用户终端的非正常性关机等原因未收到支付结果（ response ）时，用户终端APP里很有可能发生虚拟物品未发放（未激活）状况
+>* 在APP关闭后再启动的时刻呼叫IapPlugin.sendCommandPurchaseHistory API，获取各个商品ID购买记录后，与开发商相应服务器的购买记录核对，可补给用户未发放的商品
+
+![图3.通过终端（SDK）支付记录查询](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic3-201704.jpg)
+
+【图3】通过终端（SDK）支付记录查询
+
+
+* 请求参数
+>* 以APP ID为准，可进行全部购买记录查询（可进行各别商品查询）
 
 ```
 {
@@ -144,8 +143,8 @@
 }
 ```
 
-* 응답 Parameter
->* 구매가 발생하였던 상품의 리스트를 확인할 수 있으며, validity값을 활용하여 중복 구매여부 및 사용 상태로 활용이 가능하다. (IapPlugin.change_product_properties를 통하여 validity 값의 차감 가능)
+* 回应参数
+>* 可以确认订单商品的目录，可使用validity值，设置重复购买与否及使用状态（通过 IapPlugin.change_product_propertie扣除 validity 值 ）
 
 ```
 {
@@ -153,11 +152,11 @@
     "identifier" : "1234567890",
     "result" : {
         "code" : "0000",
-        "message" : "요청이 성공적으로 처리되었습니다.", 
+        "message" : "已成功请求.", 
         "count" : 2,
         "product" : [ {
             "id" : "0000000020",
-            "name": "2011 프로야구 아이템 1000원", 
+            "name": "2011 职业棒球道具 1000韩元", 
             "type": "one-time",
             "kind": "consumable",
             "validity": 0,
@@ -166,11 +165,11 @@
             "endDate": "20121201173841",
             "status": {
                 "code" : "PH02", 
-                "message": "사용 기간이 만료되었습니다. 계속 이용을 원하시는 경우 재구매가 필요합니다."
+                "message": "使用期间已到期。如果要继续使用，请在购买后使用。"
             }
         },{
             "id" : "0000000021",
-            "name": "자동 결제 상품",
+            "name": "自动支付商品",
             "type": "auto-renewal-month ",
             "validity": 365,
             "price": 1100,
@@ -178,7 +177,7 @@
             "endDate": "20151231235959",
             "status": {
                 "code" : "PH00", 
-                "message": "아이템 인증에 성공하였습니다."
+                "message": "已成功验证道具."
             } 
         }]
     }
