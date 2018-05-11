@@ -3,8 +3,8 @@
 This documents are for ONE store IAP SDK v16(API v4).
 If you are looking for the latest version of ONE store IAP SDK v17(API v5), please refer to the url below:
 
-URL for the latest documents and downloads of ONE store IAP SDK v17(API v5) : 
-最新版本的IAP SDK文档
+URL for the latest documents and downloads of ONE store IAP SDK v17(API v5) 
+最新版本的IAP SDK文档 :
 [https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17](https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17)
 
 ***
