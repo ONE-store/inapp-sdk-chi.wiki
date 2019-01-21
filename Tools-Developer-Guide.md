@@ -87,13 +87,13 @@ onestore://common/product/bg_update/0000252337
 
 **规格**
 ```{http}
-http://onesto.re/{productID}
+https://onesto.re/{productID}
 
 ```
 
 **示例**
 ```{http}
-http://onesto.re/0000252337
+https://onesto.re/0000252337
 
 ```
 
@@ -158,7 +158,7 @@ onestore://common/product/0000652407?refType=3&referrer=HUNGRY APP+0000309884&ca
 ```{javascript}
 
 var url = "onestore://common/product/0000252337?view_type=1"; 
-var ONEstoreUrl = "http://onesto.re/0000252337" 
+var ONEstoreUrl = "https://onesto.re/0000252337" 
 
 function onClickApp(url) { 
     var clickedAt = +new Date; 
