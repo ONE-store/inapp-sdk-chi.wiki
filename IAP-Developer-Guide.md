@@ -746,7 +746,7 @@ public void onResponse(final VerifyReceipt verifyReceipt) {
 > 境外开发商或使用ONE商店不支持的手机用户，使用“IAP Setting APP”就能进行正常性测试。请下载上面的应用，根据以下说明进行设置
 Download the App above, and set up the App following the instructions below.
 >
-<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [下载IAP设定应用](http://dev.onestore.co.kr/devpoc/reference/attach/iap_mdn_setting.apk/TstoreDevCenter/Tools_IAP)</a>
+<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [下载IAP设定应用](https://dev.onestore.co.kr/wiki/ko/doc/files/1572892/8291630/1/1603439172137/IAP_mdn_settings.apk)</a>
 >
 >>1. 请选择“Enable Setting”。
 2. 选定“移动通信公司（Carrier）”并输入手机号码（MDN）。
